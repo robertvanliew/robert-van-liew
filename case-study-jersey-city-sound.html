@@ -135,7 +135,7 @@
     color: var(--ink-faint);
   }
   .nav-tag {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -184,7 +184,7 @@
   }
   .project-tags span {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-soft);
@@ -195,7 +195,7 @@
 
   .cs-intro {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 48px;
     align-items: start;
     margin-bottom: 56px;
@@ -213,7 +213,7 @@
   .cs-meta-list { display: flex; flex-direction: column; gap: 18px; }
   .cs-meta-item .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -230,7 +230,7 @@
   .cs-section { margin-bottom: 60px; }
   .cs-section-label {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -275,14 +275,14 @@
   .schema-grid {
     margin-top: 24px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .schema-pill {
     border: 1px solid var(--edge-soft);
     border-radius: 8px;
     padding: 14px 18px;
-    background: #fff;
+    background: #fbfcfa;
   }
   .schema-pill .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
@@ -307,14 +307,14 @@
 
   .flow-card {
     margin-top: 28px;
-    background: #fff;
+    background: #fbfcfa;
     border: 1px solid var(--edge-soft);
     border-radius: 14px;
     padding: 28px;
   }
   .flow-row {
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 130px minmax(0, 1fr);
     gap: 18px;
     padding: 16px 0;
     border-bottom: 1px solid var(--edge-soft);
@@ -324,7 +324,7 @@
   .flow-row:first-child { padding-top: 0; }
   .flow-step {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
@@ -412,12 +412,13 @@
     nav { padding: 12px 20px; }
     .nav-crumb { display: none; }
     .page { padding: 36px 20px 80px; }
-    .cs-intro { grid-template-columns: 1fr; gap: 28px; }
-    .schema-grid { grid-template-columns: 1fr; }
-    .flow-row { grid-template-columns: 1fr; gap: 6px; }
+    .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .schema-grid { grid-template-columns: minmax(0, 1fr); }
+    .flow-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="cs-polish.css">
 </head>
 <body>
 
@@ -445,6 +446,13 @@
     <span>End-to-End</span>
   </div>
 
+  <figure class="cs-figure cs-lead">
+      <div class="cs-figure__frame">
+        <img fetchpriority="high" src="images/jcs-archive.webp" alt="The Jersey City Sound A to Z archive index on archival paper, with a filter field and category chips" width="2880" height="1800">
+      </div>
+      <figcaption class="cs-figure__caption">The A to Z index. Every entry the generator has written, filtered by People, Groups, Venues, or Films, searching against a client-side index built from the same data file. The count in the middle is read from the data, so it cannot fall out of step with the list beneath it.</figcaption>
+    </figure>
+
   <div class="cs-intro">
     <div class="cs-desc">
       Jersey City has produced DJs, producers, and artists for fifty years, and almost none of it has been written down in one place. The Jersey City Sound is the archive that fixes that. It documents the people, venues, crews, and labels that built the scene, with a source attached to every claim. The site has to outlive its own maintenance, so it is static HTML with no framework, no bundler, and no database. I founded it, designed it, and built it at <a href="https://jerseycitysound.com" target="_blank" rel="noopener">jerseycitysound.com</a>. This case study covers the two decisions that carry the project: an information architecture where every entry lives in one data file and the whole site is generated from it, and a discovery layer built so that search engines and language models cite the archive by name.
@@ -453,10 +461,6 @@
       <div class="cs-meta-item">
         <div class="k">Role</div>
         <div class="v">Founder, Designer &amp; Engineer</div>
-      </div>
-      <div class="cs-meta-item">
-        <div class="k">Owner</div>
-        <div class="v">Frankpella LLC</div>
       </div>
       <div class="cs-meta-item">
         <div class="k">Stack</div>
@@ -513,12 +517,6 @@
       </div>
     </div>
 
-    <figure class="cs-figure">
-      <div class="cs-figure__frame">
-        <img src="images/jcs-archive.webp" alt="The Jersey City Sound A to Z archive index on archival paper, with a filter field and category chips" loading="lazy" width="2880" height="1800">
-      </div>
-      <figcaption class="cs-figure__caption">The A to Z index. Every entry the generator has written, filtered by People, Groups, Venues, or Films, searching against a client-side index built from the same data file. The count in the middle is read from the data, so it cannot fall out of step with the list beneath it.</figcaption>
-    </figure>
 
     <p class="cs-section-body" style="margin-top:28px;">The entry template is the core unit, so it got the most attention. Breadcrumb, entry number set in letterspaced caps, name in a display serif, a one-line descriptor, then era and genre chips. The Record Card sits in the right rail holding the structured facts: portrait, years active, roles, genres, notable works, affiliations, and official links behind a gold hairline frame. Below that a lead paragraph, then Career, Notable Works, Credits and Receipts, In the Community, Gallery, numbered Sources, a claim bar, and three related entries.</p>
 

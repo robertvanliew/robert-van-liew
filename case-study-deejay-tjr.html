@@ -153,7 +153,7 @@
     color: var(--ink-faint);
   }
   .nav-tag {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -202,7 +202,7 @@
   }
   .project-tags span {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-soft);
@@ -213,7 +213,7 @@
 
   .cs-intro {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 48px;
     align-items: start;
     margin-bottom: 56px;
@@ -231,7 +231,7 @@
   .cs-meta-list { display: flex; flex-direction: column; gap: 18px; }
   .cs-meta-item .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -248,7 +248,7 @@
   .cs-section { margin-bottom: 60px; }
   .cs-section-label {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -321,14 +321,14 @@
   .schema-grid {
     margin-top: 24px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .schema-pill {
     border: 1px solid var(--edge-soft);
     border-radius: 8px;
     padding: 14px 18px;
-    background: #fff;
+    background: #fbfcfa;
   }
   .schema-pill .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
@@ -353,14 +353,14 @@
 
   .flow-card {
     margin-top: 28px;
-    background: #fff;
+    background: #fbfcfa;
     border: 1px solid var(--edge-soft);
     border-radius: 14px;
     padding: 28px;
   }
   .flow-row {
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 130px minmax(0, 1fr);
     gap: 18px;
     padding: 16px 0;
     border-bottom: 1px solid var(--edge-soft);
@@ -370,7 +370,7 @@
   .flow-row:first-child { padding-top: 0; }
   .flow-step {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
@@ -421,11 +421,11 @@
     nav { padding: 12px 20px; }
     .nav-crumb { display: none; }
     .page { padding: 36px 20px 80px; }
-    .cs-intro { grid-template-columns: 1fr; gap: 28px; }
-    .schema-grid { grid-template-columns: 1fr; }
-    .flow-row { grid-template-columns: 1fr; gap: 6px; }
+    .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .schema-grid { grid-template-columns: minmax(0, 1fr); }
+    .flow-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .figure-frame { padding: 20px 16px; }
-    .figure-frame pre { font-size: 10.5px; }
+    .figure-frame pre { font-size: 11px; }
   }
 </style>
 <style>
@@ -440,6 +440,7 @@
   @media (max-width: 640px) { h1.title { font-family: "Fraunces", "Fraunces Fallback", serif; } }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="cs-polish.css">
 </head>
 <body>
 
@@ -468,12 +469,19 @@
     <span>Site Editor</span>
   </div>
 
+  <figure class="cs-figure cs-lead">
+      <div class="cs-figure__frame">
+        <img fetchpriority="high" src="images/tjr-home.webp" alt="The deejaytjr.com home page: the headline Three-time DMC champion turntablist, available for your event, beside a stage photo of DEEJAY T-JR." width="2160" height="1350" decoding="async">
+      </div>
+      <figcaption class="cs-figure__caption">The home page leads with the title that makes the booking an easy yes, and one action: Check availability.</figcaption>
+    </figure>
+
   <div class="cs-intro">
     <div class="cs-desc">
-      DEEJAY T-JR. is a Toronto turntablist and a three-time DMC Canadian Champion (2022, 2023, and 2024), the only woman in DMC history to win three consecutive national titles. Her old site, built on Squarespace in 2018, was a fan page: no headline, an empty meta description on every page, a title tag that read &ldquo;t-jr.&rdquo;, eight equal-weight menu items including a shop and a cart, and her strongest credential buried on page two. Through Frankpella LLC I wrote the brief, then designed and built <a href="https://www.deejaytjr.com/" target="_blank" rel="noopener">deejaytjr.com</a> with one job: generate qualified booking leads. Every page either builds the case for booking her or removes friction from asking.
+      DEEJAY T-JR. is a Toronto turntablist and a three-time DMC Canadian Champion (2022, 2023, and 2024), the only woman in DMC history to win three consecutive national titles. Her old site, built on Squarespace in 2018, was a fan page: no headline, an empty meta description on every page, a title tag that read &ldquo;t-jr.&rdquo;, eight equal-weight menu items including a shop and a cart, and her strongest credential buried on page two. I wrote the brief, then designed and built <a href="https://www.deejaytjr.com/" target="_blank" rel="noopener">deejaytjr.com</a> with one job: generate qualified booking leads. Every page either builds the case for booking her or removes friction from asking.
     </div>
     <div class="cs-meta-list">
-      <div class="cs-meta-item"><div class="k">Role</div><div class="v">Designer &amp; Engineer, via Frankpella LLC</div></div>
+      <div class="cs-meta-item"><div class="k">Role</div><div class="v">Designer &amp; Engineer</div></div>
       <div class="cs-meta-item"><div class="k">Client</div><div class="v">DEEJAY T-JR.</div></div>
       <div class="cs-meta-item"><div class="k">Timeline</div><div class="v">September to October 2026</div></div>
       <div class="cs-meta-item"><div class="k">Stack</div><div class="v">Astro, TypeScript, Vercel serverless, GitHub API</div></div>
@@ -486,14 +494,8 @@
     <div class="cs-section-label">Positioning</div>
     <h2 class="cs-section-title">Written for Buyers, Not Fans</h2>
     <p class="cs-section-body">Her social audience is large, mostly outside Canada, and mostly fans. Fans don't book DJs. The brief named four people who do, and every page is written for one of them: a corporate event planner who needs a safe choice that still feels like a headline booking, a private host who wants something guests couldn't book anywhere else, a club or festival promoter who needs a name that sells tickets, and a brand or agency that wants reach and performance in one partner. The fan audience stays on the site, but as proof, not as the reader.</p>
-    <p class="cs-section-body">The positioning follows from that. She isn't a Toronto event DJ competing on directories where prices start in the double digits. She is a world-class turntablist you can hire for your event. Every page leads with the credentials, there is one call to action everywhere, &ldquo;Check availability,&rdquo; and the shop, mixes, and merch moved to the footer. A press kit at <code>/press</code> gives planners and journalists photos, logos, three lengths of bio, a stage plot, and a rider with nothing to fill in first, and a media kit gives promoters and brands dated audience figures by platform and country.</p>
+    <p class="cs-section-body">The positioning follows from that. She isn't a Toronto event DJ competing on directories where prices start in the double digits. She is a three-time national champion you can hire for your event. Every page leads with the credentials, there is one call to action everywhere, &ldquo;Check availability,&rdquo; and the shop, mixes, and merch moved to the footer. A press kit at <code>/press</code> gives planners and journalists photos, logos, three lengths of bio, a stage plot, and a rider with nothing to fill in first, and a media kit gives promoters and brands dated audience figures by platform and country.</p>
 
-    <figure class="cs-figure">
-      <div class="cs-figure__frame">
-        <img src="images/tjr-home.webp" alt="The deejaytjr.com home page: the headline Three-time DMC champion turntablist, available for your event, beside a stage photo of DEEJAY T-JR." width="2160" height="1350" loading="lazy" decoding="async">
-      </div>
-      <figcaption class="cs-figure__caption">The home page leads with the title that makes the booking an easy yes, and one action: Check availability.</figcaption>
-    </figure>
   </div>
 
   <div class="cs-section">

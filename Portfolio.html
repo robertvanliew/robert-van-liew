@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+<script>document.documentElement.classList.add("js")</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
 
@@ -11,17 +12,17 @@
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 
   <!-- ── Primary SEO ── -->
-  <title>Robert Van Liew · Senior Product Designer &amp; Design Engineer, NYC</title>
-  <meta name="description" content="Robert Van Liew is a senior product designer and design engineer in New York. Case studies in motion, WebGL, Next.js, accessibility, and structured data.">
+  <title>Robert Van Liew · Design Engineer &amp; Product Designer, NYC</title>
+  <meta name="description" content="Robert Van Liew is a design engineer and product designer in New York. Case studies in motion, WebGL, Next.js, accessibility, and structured data.">
   <meta name="author" content="Robert Van Liew">
-  <meta name="keywords" content="Robert Van Liew, senior product designer, design engineer, product designer, front-end developer, motion design, WebGL, Next.js, interaction design, New York">
+  <meta name="keywords" content="Robert Van Liew, design engineer, product designer, senior product designer, front-end developer, motion design, WebGL, Next.js, interaction design, New York">
   <link rel="canonical" href="https://www.robertvanliew.com/">
 
   <!-- ── Open Graph (LinkedIn, Slack, iMessage previews) ── -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.robertvanliew.com/">
-  <meta property="og:title" content="Robert Van Liew · Senior Product Designer & Design Engineer, NYC">
-  <meta property="og:description" content="Senior Product Designer and Design Engineer in New York. I design interfaces, then write the code, motion, and structured data behind them. Case studies inside.">
+  <meta property="og:title" content="Robert Van Liew · Design Engineer & Product Designer, NYC">
+  <meta property="og:description" content="Design Engineer and Product Designer in New York. I design interfaces, then write the code, motion, and structured data behind them. Case studies inside.">
   <meta property="og:image" content="https://www.robertvanliew.com/images/og-cover.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -31,8 +32,8 @@
   <!-- ── Twitter / X Card ── -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://www.robertvanliew.com/">
-  <meta name="twitter:title" content="Robert Van Liew · Senior Product Designer & Design Engineer, NYC">
-  <meta name="twitter:description" content="Senior Product Designer and Design Engineer in New York. I design interfaces, then write the code, motion, and structured data behind them. Case studies inside.">
+  <meta name="twitter:title" content="Robert Van Liew · Design Engineer & Product Designer, NYC">
+  <meta name="twitter:description" content="Design Engineer and Product Designer in New York. I design interfaces, then write the code, motion, and structured data behind them. Case studies inside.">
   <meta name="twitter:image" content="https://www.robertvanliew.com/images/og-cover.png">
 
   <!-- ── GEO: AI Answer Engine signals ── -->
@@ -49,12 +50,12 @@
         "@id": "https://www.robertvanliew.com/#person",
         "name": "Robert Van Liew",
         "url": "https://www.robertvanliew.com/",
-        "jobTitle": "Senior Product Designer",
+        "jobTitle": "Design Engineer",
         "seeks": {
           "@type": "Demand",
-          "name": "Senior Product Designer and Design Engineer roles, New York or remote"
+          "name": "Design Engineer and Product Designer roles, New York or remote"
         },
-        "description": "Senior Product Designer and Design Engineer based in New York. Designs interfaces and builds them in code, with motion, WebGL, accessibility, and structured data. Creator of Smart Deductions and The Jersey City Sound.",
+        "description": "Design Engineer and Product Designer based in New York. Designs interfaces and builds them in code, with motion, WebGL, accessibility, and structured data. Creator of Smart Deductions and The Jersey City Sound.",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "New York",
@@ -90,7 +91,7 @@
         "@id": "https://www.robertvanliew.com/#website",
         "url": "https://www.robertvanliew.com/",
         "name": "Robert Van Liew Portfolio",
-        "description": "Portfolio of Robert Van Liew, Senior Product Designer and Design Engineer in New York.",
+        "description": "Portfolio of Robert Van Liew, Design Engineer and Product Designer in New York.",
         "publisher": {
           "@id": "https://www.robertvanliew.com/#person"
         }
@@ -99,7 +100,7 @@
         "@type": "ProfilePage",
         "@id": "https://www.robertvanliew.com/#profilepage",
         "url": "https://www.robertvanliew.com/",
-        "name": "Robert Van Liew · Senior Product Designer & Design Engineer",
+        "name": "Robert Van Liew · Design Engineer & Product Designer",
         "about": {
           "@id": "https://www.robertvanliew.com/#person"
         },
@@ -254,7 +255,7 @@
       gap: 10px;
       font-family: "Quicksand", sans-serif;
       font-size: 12px;
-      color: var(--ink-soft);
+      color: color-mix(in srgb, var(--ink-soft) 80%, var(--ink));
       background: var(--tab-inactive);
       border-top-left-radius: 10px;
       border-top-right-radius: 10px;
@@ -422,16 +423,16 @@
     }
 
     /* ── Theme Toggles ── */
+    .theme-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .theme-select {
       background: transparent;
       color: var(--ink-soft);
       font-family: inherit;
-      font-size: 10px;
-      border: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: 11px;
+      border: 1px solid var(--ink-faint);
       border-radius: 4px;
       padding: 2px 6px;
       cursor: pointer;
-      outline: none;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
@@ -501,7 +502,7 @@
     /* ── About meta grid ── */
     .meta-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 28px;
       margin-top: 44px;
       font-family: "JetBrains Mono", monospace;
@@ -557,7 +558,7 @@
 
     .project-card {
       display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
       gap: 52px;
       align-items: center;
     }
@@ -628,7 +629,7 @@
     }
     .project-card .story dt {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent);
@@ -663,7 +664,7 @@
 
     .project-card .tags {
       font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--ink-soft);
@@ -747,7 +748,7 @@
     /* ── Playground ── */
     .sketches {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
       margin-top: 28px;
       max-width: 960px;
@@ -796,7 +797,7 @@
 
     .sketch .date {
       font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 11px;
       color: var(--ink-soft);
       letter-spacing: 0.15em;
       margin-top: 4px;
@@ -805,7 +806,7 @@
     /* ── Contact ── */
     .contact-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 48px;
       margin-top: 32px;
       max-width: 900px;
@@ -978,7 +979,7 @@
 
     .cs-intro {
       display: grid;
-      grid-template-columns: 1fr 280px;
+      grid-template-columns: minmax(0, 1fr) 280px;
       gap: 48px;
       align-items: start;
       margin-bottom: 56px;
@@ -1006,7 +1007,7 @@
 
     .cs-meta-item .k {
       font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--ink-faint);
@@ -1025,7 +1026,7 @@
 
     .cs-section-label {
       font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--ink-faint);
@@ -1084,27 +1085,27 @@
 
     .cs-2col {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 20px;
       align-items: start;
     }
 
     .cs-3col {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
       align-items: start;
     }
 
     .cs-split {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       gap: 40px;
       align-items: start;
     }
 
     .cs-split.flip {
-      grid-template-columns: 1fr 1.3fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
     }
 
     .cs-split .cs-text {
@@ -1122,7 +1123,7 @@
     .sa-table thead th {
       padding: 10px 16px;
       text-align: left;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -1194,7 +1195,7 @@
 
     .service-card {
       display: grid;
-      grid-template-columns: 1fr 1.4fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
       gap: 36px;
       align-items: center;
       padding-bottom: 40px;
@@ -1254,7 +1255,7 @@
 
     .service-label {
       font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ink-faint);
@@ -1290,7 +1291,7 @@
 
     .service-tags span {
       font-family: "JetBrains Mono", monospace;
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink-soft);
@@ -1333,13 +1334,13 @@
 
       /* About meta grid */
       .meta-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
 
       /* Work: project cards → single column */
       .project-card,
       .project-card.flip {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
         direction: ltr;
         gap: 24px;
       }
@@ -1348,17 +1349,17 @@
 
       /* Services / Systems & Craft */
       .service-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       /* Sketches / Playground */
       .sketches {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       }
 
       /* Contact */
       .contact-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
 
       /* Case study layouts */
@@ -1366,15 +1367,15 @@
         margin: 0 -20px 36px;
       }
       .cs-intro {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 28px;
       }
       .cs-split,
       .cs-split.flip {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
-      .cs-3col { grid-template-columns: 1fr; }
-      .cs-2col { grid-template-columns: 1fr; }
+      .cs-3col { grid-template-columns: minmax(0, 1fr); }
+      .cs-2col { grid-template-columns: minmax(0, 1fr); }
     }
 
     /* ── Responsive: Phone ── */
@@ -1387,7 +1388,7 @@
 
       /* Meta grid → single column */
       .meta-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         gap: 18px;
       }
 
@@ -1406,7 +1407,7 @@
       .project-card .mockup { min-height: 180px; }
 
       /* Sketches → single column */
-      .sketches { grid-template-columns: 1fr; }
+      .sketches { grid-template-columns: minmax(0, 1fr); }
 
       /* Case study */
       .cs-hero { margin: 0 -16px 28px; }
@@ -1425,26 +1426,26 @@
       .cs-section [style*="grid-template-columns: repeat(3"],
       .cs-section [style*="grid-template-columns:repeat(2"],
       .cs-section [style*="grid-template-columns: repeat(2"],
-      .cs-section [style*="grid-template-columns:1fr 1.5fr"],
-      .cs-section [style*="grid-template-columns:1fr 1fr"],
-      .cs-section [style*="grid-template-columns: 1fr 1fr"],
-      .cs-section [style*="grid-template-columns:auto 1fr"],
-      .cs-section [style*="grid-template-columns: auto 1fr"],
-      .cs-section [style*="grid-template-columns:200px 1fr"],
-      .cs-section [style*="grid-template-columns: 200px 1fr"],
+      .cs-section [style*="grid-template-columns:minmax(0, 1fr) minmax(0, 1.5fr)"],
+      .cs-section [style*="grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)"],
+      .cs-section [style*="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)"],
+      .cs-section [style*="grid-template-columns:auto minmax(0, 1fr)"],
+      .cs-section [style*="grid-template-columns: auto minmax(0, 1fr)"],
+      .cs-section [style*="grid-template-columns:200px minmax(0, 1fr)"],
+      .cs-section [style*="grid-template-columns: 200px minmax(0, 1fr)"],
       .panel [style*="grid-template-columns:repeat(3"],
       .panel [style*="grid-template-columns: repeat(3"],
-      .panel [style*="grid-template-columns:repeat(2,1fr)"],
-      .panel [style*="grid-template-columns: repeat(2,1fr)"] {
-        grid-template-columns: 1fr !important;
+      .panel [style*="grid-template-columns:repeat(2,minmax(0, 1fr))"],
+      .panel [style*="grid-template-columns: repeat(2,minmax(0, 1fr))"] {
+        grid-template-columns: minmax(0, 1fr) !important;
       }
 
       /* Interactive chart panels. stack donut above bar */
-      .cs-section [style*="grid-template-columns:1fr 1.5fr"] > div {
+      .cs-section [style*="grid-template-columns:minmax(0, 1fr) minmax(0, 1.5fr)"] > div {
         border-right: none !important;
         border-bottom: 1px solid #1e2130;
       }
-      .cs-section [style*="grid-template-columns:1fr 1.5fr"] > div:last-child {
+      .cs-section [style*="grid-template-columns:minmax(0, 1fr) minmax(0, 1.5fr)"] > div:last-child {
         border-bottom: none;
       }
 
@@ -1486,13 +1487,13 @@
       /* Trade-offs / constraints auto-fit grids */
       .cs-section [style*="grid-template-columns:repeat(auto-fit"],
       .cs-section [style*="grid-template-columns: repeat(auto-fit"] {
-        grid-template-columns: 1fr !important;
+        grid-template-columns: minmax(0, 1fr) !important;
       }
 
       /* Decision card grids (120px label + 1fr content) */
-      .cs-section [style*="grid-template-columns:120px 1fr"],
-      .cs-section [style*="grid-template-columns: 120px 1fr"] {
-        grid-template-columns: 1fr !important;
+      .cs-section [style*="grid-template-columns:120px minmax(0, 1fr)"],
+      .cs-section [style*="grid-template-columns: 120px minmax(0, 1fr)"] {
+        grid-template-columns: minmax(0, 1fr) !important;
       }
 
       /* iPhone mockup status bar. add Dynamic Island clearance */
@@ -1521,7 +1522,7 @@
       }
 
       /* Prevent horizontal overflow on the whole page */
-      html, body { overflow-x: hidden !important; }
+      html, body { overflow-x: clip !important; }
       .content { overflow-x: hidden; }
     }
 
@@ -1802,10 +1803,10 @@
             <div class="k">Based</div>New York, NY
           </div>
           <div>
-            <div class="k">Discipline</div>Product Design · Design Engineering · Interaction Design
+            <div class="k">Discipline</div>Design Engineering · Product Design · Interaction Design
           </div>
           <div>
-            <div class="k">Status</div>Open to Senior Product Designer and Design Engineer roles · New York or remote
+            <div class="k">Status</div>Open to Design Engineer and Product Designer roles · New York or remote
           </div>
           <div>
             <div class="k">Profiles</div><a href="https://www.linkedin.com/in/robert-vanliew" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderColor='currentColor'" onmouseout="this.style.borderColor='transparent'">LinkedIn</a> · <a href="https://github.com/robertvanliew" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderColor='currentColor'" onmouseout="this.style.borderColor='transparent'">GitHub</a> · <a href="https://contra.com/robertvanliewdesign" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderColor='currentColor'" onmouseout="this.style.borderColor='transparent'">Contra</a> · <a href="/resume" style="color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderColor='currentColor'" onmouseout="this.style.borderColor='transparent'">Resume</a> · <a href="Robert_Van_Liew_Resume.pdf" download style="color:var(--accent);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s;" onmouseover="this.style.borderColor='currentColor'" onmouseout="this.style.borderColor='transparent'">PDF</a>
@@ -1834,249 +1835,14 @@
 
         <div class="project-cards">
 
-
           <!-- Tier 1 label -->
           <div class="work-tier work-tier--lead">
             <h2 class="work-tier__title">Selected work</h2>
             <p class="work-tier__note">Designed and engineered end to end, from brand and interaction to state, checkout, and scale.</p>
           </div>
 
-          <!-- 07 Lily's Secret -->
-          <div class="project-card">
-            <!-- Interactive candle. The card image is the product demo here, so
-                 this mockup does not navigate; the heading and the case study
-                 link below carry that job. -->
-            <div class="mockup ls-stage"
-              style="background:#2B0710;border:1px solid rgba(201,162,75,0.22);padding:0;overflow:hidden;">
-              <div class="ls-candle" id="lsCandle" role="img"
-                aria-label="Interactive candle that reveals a hidden message when lit">
-                <div class="ls-candle__glow" aria-hidden="true"></div>
-                <div class="ls-candle__jar">
-                  <div class="ls-candle__inner">
-                    <div class="ls-candle__wax"><div class="ls-candle__pool" aria-hidden="true"></div></div>
-                    <div class="ls-candle__label" aria-hidden="true">
-                      <span class="ls-candle__label-brand">LILY'S SECRET</span>
-                      <span class="ls-candle__label-line">Patience brings the light<br>the flame reveals the secret</span>
-                    </div>
-                    <div class="ls-candle__msg">
-                      <span class="ls-candle__fleur" aria-hidden="true">&#9884;</span>
-                      <p class="ls-candle__message" id="lsMessage">Your message, hidden here.</p>
-                      <span class="ls-candle__fleur" aria-hidden="true">&#9884;</span>
-                    </div>
-                  </div>
-                  <div class="ls-candle__wick" aria-hidden="true"></div>
-                  <div class="ls-candle__flame" aria-hidden="true"><i></i></div>
-                  <div class="ls-candle__smoke" aria-hidden="true"><span></span><span></span><span></span></div>
-                  <div class="ls-candle__rim" aria-hidden="true"></div>
-                  <div class="ls-candle__gloss" aria-hidden="true"></div>
-                </div>
-              </div>
-              <button type="button" class="ls-toggle" id="lsToggle" aria-pressed="false">Light the candle</button>
-              <p class="ls-hint" id="lsHint">Press to light the flame</p>
-            </div>
-            <script>
-              (function () {
-                var candle = document.getElementById('lsCandle');
-                var toggle = document.getElementById('lsToggle');
-                var message = document.getElementById('lsMessage');
-                var hint = document.getElementById('lsHint');
-                if (!candle || !toggle || !message || !hint) return;
-
-                // The same suggested phrases the live site ships.
-                var MESSAGES = [
-                  'A single flame of your heart illuminates the entire universe.',
-                  'Espresso yourself, or just slow down.',
-                  'Your potential is endless. Keep shining!',
-                  'As this candle dispels the darkness, your smile lights up my heart.',
-                  'Habibi, your future is glowing.'
-                ];
-                var index = -1;
-                var lit = false;
-                var smokeTimer;
-
-                function light() {
-                  index = (index + 1) % MESSAGES.length;
-                  message.textContent = MESSAGES[index];
-                  candle.classList.remove('is-smoking');
-                  clearTimeout(smokeTimer);
-                  candle.classList.add('is-lit');
-                  lit = true;
-                  toggle.textContent = 'Blow it out';
-                  toggle.setAttribute('aria-pressed', 'true');
-                  hint.textContent = 'Light it again for another message';
-                }
-
-                function blowOut() {
-                  candle.classList.remove('is-lit');
-                  candle.classList.add('is-smoking');
-                  clearTimeout(smokeTimer);
-                  smokeTimer = setTimeout(function () {
-                    candle.classList.remove('is-smoking');
-                  }, 1900);
-                  lit = false;
-                  toggle.textContent = 'Light the candle';
-                  toggle.setAttribute('aria-pressed', 'false');
-                  hint.textContent = 'Press to light the flame';
-                }
-
-                function flip() { lit ? blowOut() : light(); }
-
-                toggle.addEventListener('click', flip);
-                candle.addEventListener('click', flip);
-                candle.style.cursor = 'pointer';
-              })();
-            </script>
-            <div class="info">
-              <h2>Lily's <em>Secret</em></h2>
-              <div class="tags">Brand site &nbsp;·&nbsp; Interactive demo &nbsp;·&nbsp; Six-language i18n &nbsp;·&nbsp;
-                Arabic RTL</div>
-              <p>Design and build for a UAE candle brand whose product hides a personal message under the wax, readable
-                only once the candle has burned down. The site solves an invisible product with a candle you can light on
-                the page, ships in six languages with full Arabic right-to-left, and routes every order to the studio in
-                English no matter which language the customer wrote it in.</p>
-              <details class="story">
-                <summary>Why, how, what broke</summary>
-                <dl>
-                  <dt>Why</dt><dd>The product's whole point is invisible until the candle burns down, so photos couldn't sell it.</dd>
-                  <dt>How</dt><dd>Static HTML, CSS, and JS on Vercel with no build step. A candle you light on the page reveals a hidden message. Six languages, including full Arabic RTL, and every order reaches the studio in English.</dd>
-                  <dt>What broke</dt><dd>Orders ran through pre-filled mailto links, which silently fail on many phones and webmail setups. When the client asked for Apple Pay, a bigger problem surfaced: a bespoke product with no fixed price can't be charged instantly.</dd>
-                  <dt>Next time</dt><dd>Settle the pricing model and use a real form endpoint on day one instead of mailto.</dd>
-                </dl>
-              </details>
-              <a class="case-link" href="/lilys-secret-case-study"
-                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
-                Case Study &rarr;</a>
-            </div>
-          </div>
-
-
-          <!-- 04 DMC Canada -->
-          <div class="project-card flip">
-            <div class="mockup"
-              style="background:none;border:none;box-shadow:none;cursor:pointer;padding:0;overflow:visible;display:block;"
-              data-goto="dmc-dj-canada-case-study">
-
-              <!-- mockup image -->
-              <div style="line-height:0;">
-                <img src="images/dmc_pro_mockup.webp" alt="DMC Canada desktop and mobile mockup" loading="lazy" decoding="async"
-                  style="width:100% !important;height:auto !important;min-height:unset !important;display:block;object-fit:unset;mix-blend-mode:multiply;">
-              </div>
-
-            </div>
-            <div class="info">
-              <h2>DMC Canada <em>'26</em></h2>
-              <div class="tags">UI/UX design &nbsp;·&nbsp; Custom code on Squarespace &nbsp;·&nbsp; E-commerce &nbsp;·&nbsp; Brand
-                system</div>
-              <p>Sole designer and developer for the Canadian division of the DMC World DJ Championships, shipped in a
-                1-week sprint. The client runs on Squarespace, so I designed the full brand system and built it as custom
-                code on top of the platform: a dark competition theme, injected hero, contact panel, and live ticker, with
-                the shop and ticketing wired to Stripe, Apple Pay, and Google Pay.</p>
-              <details class="story">
-                <summary>Why, how, what broke</summary>
-                <dl>
-                  <dt>Why</dt><dd>The event needed ticketing, merch, and registration under one dark, competition-ready brand before a hard deadline.</dd>
-                  <dt>How</dt><dd>The client runs on Squarespace, so I reskinned the whole site through custom header code injection: dark theme, Bebas Neue and Barlow, DMC red, an injected hero, contact panel, and ticker. Payments run through Squarespace checkout with Stripe, Apple Pay, and Google Pay connected. Shipped in about a week.</dd>
-                  <dt>What broke</dt><dd>Working inside Squarespace means fighting its markup. Every custom element sits on top of a template I don't control, so selectors can break when the platform updates.</dd>
-                  <dt>Next time</dt><dd>Push for a custom build the client owns, so the design isn't at the mercy of the platform.</dd>
-                </dl>
-              </details>
-              <a class="case-link" href="/dmc-dj-canada-case-study" data-goto="dmc-dj-canada-case-study"
-                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
-                Case Study →</a>
-            </div>
-          </div>
-
-
-          <!-- DEEJAY T-JR. -->
-          <div class="project-card">
-            <div class="mockup"
-              style="cursor:pointer;background:#0e0d0c;border:1px solid rgba(213,201,177,0.35);display:flex;align-items:center;justify-content:center;padding:48px 36px;"
-              onclick="window.location='/deejay-tjr-case-study'">
-              <img src="images/tjr-seal.webp" alt="DEEJAY T-JR. seal logo: her signature in a sand-colored circle" width="512" height="512" loading="lazy" decoding="async"
-                style="width:60%;max-width:260px;height:auto;object-fit:contain;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
-            <div class="info">
-              <h2>DEEJAY <em>T-JR.</em></h2>
-              <div class="tags">Via Frankpella LLC &nbsp;·&nbsp; Booking site &nbsp;·&nbsp; Positioning &nbsp;·&nbsp; Performance &nbsp;·&nbsp; Schema &amp; AI search</div>
-              <p>A booking site for a three-time DMC Canadian Champion turntablist, replacing a 2018 Squarespace fan page that had no headline and an empty meta description on every page. Written for the four people who actually book her, with one action everywhere: Check availability. Built in Astro with zero layout shift and 7.6 KB of JavaScript, structured data generated from the same files the pages render, pages in English, French, and Brazilian Portuguese, and a custom editor that saves straight to the code.</p>
-              <details class="story">
-                <summary>Why, how, what broke</summary>
-                <dl>
-                  <dt>Why</dt><dd>Her old site talked to fans. The people who book DJs, planners, promoters, and brands, couldn't find her strongest credential.</dd>
-                  <dt>How</dt><dd>Wrote the brief around four buyers, built the identity from her real brand files, and generated the search and AI markup from one source of truth so it can't drift from the page.</dd>
-                  <dt>What broke</dt><dd>The rotating hero's hidden frames counted as the largest paint until they were made fully transparent, the scroll reveal hid the hero's own button, and the brief's gold palette didn't match her actual signature, which is sand on teal.</dd>
-                  <dt>Next time</dt><dd>Start from the client's real brand files, not a description of them.</dd>
-                </dl>
-              </details>
-              <a class="case-link" href="/deejay-tjr-case-study"
-                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
-                Case Study &rarr;</a>
-            </div>
-          </div>
-
-
-          <!-- 05 Bangin' & Beats (formerly Take Me Back Bingo) -->
-          <div class="project-card flip">
-            <div class="mockup"
-              style="cursor:pointer;background:#0A0A0A;border:1px solid rgba(212,175,55,0.28);display:flex;align-items:center;justify-content:center;padding:48px 36px;"
-              onclick="window.location='/bangin-and-beats-case-study'">
-              <img src="images/bb-logo.webp" alt="Bangin' and Beats logo: white balloon letters wrapped in a braided gold rope" width="480" height="320" loading="lazy" decoding="async"
-                style="width:80%;max-width:340px;height:auto;object-fit:contain;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
-            <div class="info">
-              <h2>Bangin' &amp; <em>Beats</em></h2>
-              <div class="tags">Rebrand &amp; migration &nbsp;·&nbsp; In-browser game &nbsp;·&nbsp; Event &amp; FAQ schema &nbsp;·&nbsp; Share &amp; inquiry systems</div>
-              <p>A Hip-Hop and R&amp;B throwback party brand I built twice. The first site, as Take Me Back Bingo, ran as one state machine: a single feature flag rewrites every CTA between "Buy Tickets" and "Get Notified" with no duplicated markup, alongside a free in-browser 5x5 game and Event and FAQ schema. When that name couldn't be trademarked, I rebuilt the entire site as Bangin' &amp; Beats&trade; on a new domain, with brand-guard tests on every page and all 46 old URLs redirected so its search rankings moved with it.</p>
-              <details class="story">
-                <summary>Why, how, what broke</summary>
-                <dl>
-                  <dt>Why</dt><dd>The brand had to keep converting between announced event dates, then needed a new name when Take Me Back Bingo couldn't be trademarked.</dd>
-                  <dt>How</dt><dd>Built the first site as one state machine, with a single flag that flips every CTA. Then rebuilt the whole site under the new name, with a Playwright brand guard that fails the build if the old name shows up anywhere visible, and every old URL redirected in one hop.</dd>
-                  <dt>What broke</dt><dd>I first built the game as song-recognition when the client meant artist-recognition, so the card logic needed a full rethink. During the rebrand, Google's Change of Address tool kept failing until both https domains were verified as their own Search Console properties.</dd>
-                  <dt>Next time</dt><dd>Pin down the game rules before writing any logic, and confirm a name can be trademarked before building a brand around it.</dd>
-                </dl>
-              </details>
-              <a class="case-link" href="/bangin-and-beats-case-study"
-                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
-                Case Study &rarr;</a>
-            </div>
-          </div>
-
-
-          <!-- 02 Jersey Club Radio -->
-          <div class="project-card">
-            <div class="mockup"
-              style="cursor:pointer;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;justify-content:center;"
-              onclick="window.location='/jersey-club-radio-case-study'">
-              <img src="Jersey Club Wireframe/jc-club-logo-gradient.webp" alt="Jersey Club Radio logo" loading="lazy" decoding="async"
-                style="width:80%;max-width:320px;height:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
-            <div class="info">
-              <h2>Jersey Club <em>Radio</em></h2>
-              <div class="tags">UX/UI design &nbsp;·&nbsp; Wireframing &nbsp;·&nbsp; Audio streaming &nbsp;·&nbsp; React
-                · Vite</div>
-              <p>Sole designer and engineer on a 24/7 live radio streaming platform for Jersey Club music. From hand
-                sketches and Figma wireframes to a production Beta. Persistent mini-player, animated waveform, accessible
-                playlist, and a WCAG-accessible dark UI. Three months in development, currently live in Beta at <a href="https://jerseyclubradio.com/" target="_blank" rel="noopener" style="color:var(--accent);">jerseyclubradio.com</a>.</p>
-              <a class="case-link" href="/jersey-club-radio-case-study"
-                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
-                Case Study →</a>
-            </div>
-          </div>
-
-
-          <!-- Tier 2 divider -->
-          <div class="work-tier">
-            <h2 class="work-tier__title">More work</h2>
-            <p class="work-tier__note">Product tools, archives, and editorial builds.</p>
-          </div>
-
-
           <!-- Financial SaaS -->
-          <div class="project-card flip" style="grid-template-columns:1.3fr 0.7fr;align-items:center;">
+          <div class="project-card" style="grid-template-columns:minmax(0, 1.3fr) minmax(0, 0.7fr);align-items:center;">
 
             <!-- mockup: exactly 2 children in the grid -->
             <div class="mockup"
@@ -2227,6 +1993,285 @@
             });
           </script>
 
+          <!-- MiniMo Activities -->
+          <div class="project-card flip">
+            <div class="mockup"
+              style="cursor:pointer;background:#fdf4e9;border:1px solid rgba(31,111,106,0.3);padding:0;overflow:hidden;line-height:0;"
+              onclick="window.location='/minimo-activities-case-study'">
+              <img src="images/mm-home.webp" alt="MiniMo Activities home page with the headline Small moments. Real connection. beside the watercolor logo" width="2160" height="1350" loading="lazy" decoding="async"
+                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
+                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div class="info">
+              <h2>MiniMo <em>Activities</em></h2>
+              <div class="tags">Redesign &nbsp;·&nbsp; Next.js &nbsp;·&nbsp; WordPress migration &nbsp;·&nbsp; Interaction design</div>
+              <p>The site for two apps, MiniMo Kids and MiniMo Couples, moved off a WordPress theme and rebuilt as a static Next.js site at minimoactivities.com. A watercolor design system taken from the logo, a Moment Picker that suggests one activity for the moment a parent is actually in, all 41 old URLs kept, and connected structured data for both apps and every article.</p>
+              <details class="story">
+                <summary>Why, how, what broke</summary>
+                <dl>
+                  <dt>Why</dt><dd>Tired parents don't browse a library. They need one idea that fits right now, and the old theme couldn't give them that.</dd>
+                  <dt>How</dt><dd>A static export with no server to maintain, a design system built from the logo's own colors, and a picker that treats answers as hard limits.</dd>
+                  <dt>What broke</dt><dd>The first picker always returned something, including crafts for parents in a car. It now says so honestly when nothing fits. WordPress dates without time zones caused 36 sitemap errors until a date formatter fixed them.</dd>
+                  <dt>Next time</dt><dd>Write the picker's rules with the client before building the ranking.</dd>
+                </dl>
+              </details>
+              <a class="case-link" href="/minimo-activities-case-study"
+                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
+                Case Study &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Holland Tunnel Gallery -->
+          <div class="project-card">
+            <div class="mockup"
+              style="cursor:pointer;background:#faf8f6;border:1px solid rgba(231,93,24,0.35);padding:0;overflow:hidden;line-height:0;"
+              onclick="window.location='/holland-tunnel-gallery-case-study'">
+              <img src="images/htg-redesign-home.webp" alt="Holland Tunnel Gallery home page with the show title Unframed in large black type beside a wall of landscape paintings" width="2160" height="1350" loading="lazy" decoding="async"
+                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
+                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div class="info">
+              <h2>Holland Tunnel <em>Gallery</em></h2>
+              <div class="tags">Gallery website &nbsp;·&nbsp; Artist archive &nbsp;·&nbsp; Data visualization &nbsp;·&nbsp; Redesign</div>
+              <p>A redesign and Astro rebuild for a gallery that started in a Williamsburg garden shed in 1997 and now runs shows, concerts and films in Newburgh, NY. One data file per artist drives their record, every show page, a connection wheel on each profile, and a network graph of 212 connections, all drawn at build time so they work without JavaScript. Only verified profiles reach search engines, every artist gets generated share images, and the home page picks the current show by date. A poster-scale redesign, live at hollandtunnelgallery.com.</p>
+              <details class="story">
+                <summary>Why, how, what broke</summary>
+                <dl>
+                  <dt>Why</dt><dd>Twenty-nine years of shows and hundreds of artists, and the people behind them deserved more than a list of past exhibitions.</dd>
+                  <dt>How</dt><dd>Each artist's file lists their shows, and everything else (show pages, wheels, the network, the directory) is computed from that one list, so nothing can drift.</dd>
+                  <dt>What broke</dt><dd>The old orange wordmark measured 2.99:1 and failed contrast, so the site uses a slightly deeper orange and keeps orange text to 24 px and up. Photos taken from the old site came with white screenshot frames, so a script now trims them.</dd>
+                  <dt>Next time</dt><dd>Agree on the verification rules with the client before importing the archive, not after.</dd>
+                </dl>
+              </details>
+              <a class="case-link" href="/holland-tunnel-gallery-case-study"
+                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
+                Case Study &rarr;</a>
+            </div>
+          </div>
+
+          <!-- 02 Jersey Club Radio -->
+          <div class="project-card flip">
+            <div class="mockup"
+              style="cursor:pointer;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;justify-content:center;"
+              onclick="window.location='/jersey-club-radio-case-study'">
+              <img src="Jersey Club Wireframe/jc-club-logo-gradient.webp" alt="Jersey Club Radio logo" loading="lazy" decoding="async"
+                style="width:80%;max-width:320px;height:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s ease;"
+                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div class="info">
+              <h2>Jersey Club <em>Radio</em></h2>
+              <div class="tags">UX/UI design &nbsp;·&nbsp; Wireframing &nbsp;·&nbsp; Audio streaming &nbsp;·&nbsp; React
+                · Vite</div>
+              <p>Sole designer and engineer on a 24/7 live radio streaming platform for Jersey Club music. From hand
+                sketches and Figma wireframes to a production Beta. Persistent mini-player, animated waveform, accessible
+                playlist, and a WCAG-accessible dark UI. Three months in development, currently live in Beta at <a href="https://jerseyclubradio.com/" target="_blank" rel="noopener" style="color:var(--accent);">jerseyclubradio.com</a>.</p>
+              <a class="case-link" href="/jersey-club-radio-case-study"
+                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
+                Case Study →</a>
+            </div>
+          </div>
+
+          <!-- 07 Lily's Secret -->
+          <div class="project-card">
+            <!-- Interactive candle. The card image is the product demo here, so
+                 this mockup does not navigate; the heading and the case study
+                 link below carry that job. -->
+            <div class="mockup ls-stage"
+              style="background:#2B0710;border:1px solid rgba(201,162,75,0.22);padding:0;overflow:hidden;">
+              <div class="ls-candle" id="lsCandle" role="img"
+                aria-label="Interactive candle that reveals a hidden message when lit">
+                <div class="ls-candle__glow" aria-hidden="true"></div>
+                <div class="ls-candle__jar">
+                  <div class="ls-candle__inner">
+                    <div class="ls-candle__wax"><div class="ls-candle__pool" aria-hidden="true"></div></div>
+                    <div class="ls-candle__label" aria-hidden="true">
+                      <span class="ls-candle__label-brand">LILY'S SECRET</span>
+                      <span class="ls-candle__label-line">Patience brings the light<br>the flame reveals the secret</span>
+                    </div>
+                    <div class="ls-candle__msg">
+                      <span class="ls-candle__fleur" aria-hidden="true">&#9884;</span>
+                      <p class="ls-candle__message" id="lsMessage">Your message, hidden here.</p>
+                      <span class="ls-candle__fleur" aria-hidden="true">&#9884;</span>
+                    </div>
+                  </div>
+                  <div class="ls-candle__wick" aria-hidden="true"></div>
+                  <div class="ls-candle__flame" aria-hidden="true"><i></i></div>
+                  <div class="ls-candle__smoke" aria-hidden="true"><span></span><span></span><span></span></div>
+                  <div class="ls-candle__rim" aria-hidden="true"></div>
+                  <div class="ls-candle__gloss" aria-hidden="true"></div>
+                </div>
+              </div>
+              <button type="button" class="ls-toggle" id="lsToggle" aria-pressed="false">Light the candle</button>
+              <p class="ls-hint" id="lsHint">Press to light the flame</p>
+            </div>
+            <script>
+              (function () {
+                var candle = document.getElementById('lsCandle');
+                var toggle = document.getElementById('lsToggle');
+                var message = document.getElementById('lsMessage');
+                var hint = document.getElementById('lsHint');
+                if (!candle || !toggle || !message || !hint) return;
+
+                // The same suggested phrases the live site ships.
+                var MESSAGES = [
+                  'A single flame of your heart illuminates the entire universe.',
+                  'Espresso yourself, or just slow down.',
+                  'Your potential is endless. Keep shining!',
+                  'As this candle dispels the darkness, your smile lights up my heart.',
+                  'Habibi, your future is glowing.'
+                ];
+                var index = -1;
+                var lit = false;
+                var smokeTimer;
+
+                function light() {
+                  index = (index + 1) % MESSAGES.length;
+                  message.textContent = MESSAGES[index];
+                  candle.classList.remove('is-smoking');
+                  clearTimeout(smokeTimer);
+                  candle.classList.add('is-lit');
+                  lit = true;
+                  toggle.textContent = 'Blow it out';
+                  toggle.setAttribute('aria-pressed', 'true');
+                  hint.textContent = 'Light it again for another message';
+                }
+
+                function blowOut() {
+                  candle.classList.remove('is-lit');
+                  candle.classList.add('is-smoking');
+                  clearTimeout(smokeTimer);
+                  smokeTimer = setTimeout(function () {
+                    candle.classList.remove('is-smoking');
+                  }, 1900);
+                  lit = false;
+                  toggle.textContent = 'Light the candle';
+                  toggle.setAttribute('aria-pressed', 'false');
+                  hint.textContent = 'Press to light the flame';
+                }
+
+                function flip() { lit ? blowOut() : light(); }
+
+                toggle.addEventListener('click', flip);
+                candle.addEventListener('click', flip);
+                candle.style.cursor = 'pointer';
+              })();
+            </script>
+            <div class="info">
+              <h2>Lily's <em>Secret</em></h2>
+              <div class="tags">Brand site &nbsp;·&nbsp; Interactive demo &nbsp;·&nbsp; Six-language i18n &nbsp;·&nbsp;
+                Arabic RTL</div>
+              <p>Design and build for a UAE candle brand whose product hides a personal message under the wax, readable
+                only once the candle has burned down. The site solves an invisible product with a candle you can light on
+                the page, ships in six languages with full Arabic right-to-left, and routes every order to the studio in
+                English no matter which language the customer wrote it in.</p>
+              <details class="story">
+                <summary>Why, how, what broke</summary>
+                <dl>
+                  <dt>Why</dt><dd>The product's whole point is invisible until the candle burns down, so photos couldn't sell it.</dd>
+                  <dt>How</dt><dd>Static HTML, CSS, and JS on Vercel with no build step. A candle you light on the page reveals a hidden message. Six languages, including full Arabic RTL, and every order reaches the studio in English.</dd>
+                  <dt>What broke</dt><dd>Orders ran through pre-filled mailto links, which silently fail on many phones and webmail setups. When the client asked for Apple Pay, a bigger problem surfaced: a bespoke product with no fixed price can't be charged instantly.</dd>
+                  <dt>Next time</dt><dd>Settle the pricing model and use a real form endpoint on day one instead of mailto.</dd>
+                </dl>
+              </details>
+              <a class="case-link" href="/lilys-secret-case-study"
+                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
+                Case Study &rarr;</a>
+            </div>
+          </div>
+
+
+          <!-- Tier 2 divider -->
+          <div class="work-tier">
+            <h2 class="work-tier__title">More work</h2>
+            <p class="work-tier__note">Sites for artists, events, and brands.</p>
+          </div>
+
+          <!-- 05 Bangin' & Beats (formerly Take Me Back Bingo) -->
+          <div class="project-card flip">
+            <div class="mockup"
+              style="cursor:pointer;background:#0A0A0A;border:1px solid rgba(212,175,55,0.28);display:flex;align-items:center;justify-content:center;padding:48px 36px;"
+              onclick="window.location='/bangin-and-beats-case-study'">
+              <img src="images/bb-logo.webp" alt="Bangin' and Beats logo: white balloon letters wrapped in a braided gold rope" width="480" height="320" loading="lazy" decoding="async"
+                style="width:80%;max-width:340px;height:auto;object-fit:contain;transition:transform .3s ease;"
+                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div class="info">
+              <h2>Bangin' &amp; <em>Beats</em></h2>
+              <div class="tags">Rebrand &amp; migration &nbsp;·&nbsp; In-browser game &nbsp;·&nbsp; Event &amp; FAQ schema &nbsp;·&nbsp; Share &amp; inquiry systems</div>
+              <p>A Hip-Hop and R&amp;B throwback party brand I built twice. The first site, as Take Me Back Bingo, ran as one state machine: a single feature flag rewrites every CTA between "Buy Tickets" and "Get Notified" with no duplicated markup, alongside a free in-browser 5x5 game and Event and FAQ schema. When that name couldn't be trademarked, I rebuilt the entire site as Bangin' &amp; Beats&trade; on a new domain, with brand-guard tests on every page and all 46 old URLs redirected so its search rankings moved with it.</p>
+              <details class="story">
+                <summary>Why, how, what broke</summary>
+                <dl>
+                  <dt>Why</dt><dd>The brand had to keep converting between announced event dates, then needed a new name when Take Me Back Bingo couldn't be trademarked.</dd>
+                  <dt>How</dt><dd>Built the first site as one state machine, with a single flag that flips every CTA. Then rebuilt the whole site under the new name, with a Playwright brand guard that fails the build if the old name shows up anywhere visible, and every old URL redirected in one hop.</dd>
+                  <dt>What broke</dt><dd>I first built the game as song-recognition when the client meant artist-recognition, so the card logic needed a full rethink. During the rebrand, Google's Change of Address tool kept failing until both https domains were verified as their own Search Console properties.</dd>
+                  <dt>Next time</dt><dd>Pin down the game rules before writing any logic, and confirm a name can be trademarked before building a brand around it.</dd>
+                </dl>
+              </details>
+              <a class="case-link" href="/bangin-and-beats-case-study"
+                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
+                Case Study &rarr;</a>
+            </div>
+          </div>
+
+
+          <!-- Soul Shades -->
+          <div class="project-card">
+            <div class="mockup"
+              style="cursor:pointer;background:#0a0805;border:1px solid rgba(198,160,122,0.35);padding:0;overflow:hidden;line-height:0;"
+              onclick="window.location='/soul-shades-case-study'">
+              <img src="images/ss-home.webp" alt="Soul Shades home page with the wordmark in large raised letters and buttons to book the duo and hear the single Get Up" width="2160" height="1350" loading="lazy" decoding="async"
+                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
+                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div class="info">
+              <h2>Soul <em>Shades</em></h2>
+              <div class="tags">Booking site &nbsp;·&nbsp; Music store &nbsp;·&nbsp; React &nbsp;·&nbsp; Schema &amp; AI search</div>
+              <p>Booking home and label site for a New York duo, DJ DX and Julie Schatz, at soulshadesmusic.com. A booking flow with spam filtering, a pay-what-you-want Stripe store, a release page for the single Get Up, every route prerendered so search engines and AI crawlers can read it, and an MCP server that lets AI assistants read prices and send inquiries.</p>
+              <details class="story">
+                <summary>Why, how, what broke</summary>
+                <dl>
+                  <dt>Why</dt><dd>One site had to book corporate work, sell music to fans, and launch a release without the three getting in each other's way.</dd>
+                  <dt>How</dt><dd>React and Vite on Vercel, prerendered to static HTML, with the server deciding what a buyer gets and one connected graph of structured data.</dd>
+                  <dt>What broke</dt><dd>The first store let the browser name the files being bought, so an edited request could buy anything for $3. The server decides now. Orders of four or more tracks also hit Stripe's 500-character limit on order data.</dd>
+                  <dt>Next time</dt><dd>Prerender from day one instead of after launch.</dd>
+                </dl>
+              </details>
+              <a class="case-link" href="/soul-shades-case-study"
+                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
+                Case Study &rarr;</a>
+            </div>
+          </div>
+
+
+          <!-- DEEJAY T-JR. -->
+          <div class="project-card flip">
+            <div class="mockup"
+              style="cursor:pointer;background:#0e0d0c;border:1px solid rgba(213,201,177,0.35);display:flex;align-items:center;justify-content:center;padding:48px 36px;"
+              onclick="window.location='/deejay-tjr-case-study'">
+              <img src="images/tjr-seal.webp" alt="DEEJAY T-JR. seal logo: her signature in a sand-colored circle" width="512" height="512" loading="lazy" decoding="async"
+                style="width:60%;max-width:260px;height:auto;object-fit:contain;transition:transform .3s ease;"
+                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
+            </div>
+            <div class="info">
+              <h2>DEEJAY <em>T-JR.</em></h2>
+              <div class="tags">Booking site &nbsp;·&nbsp; Positioning &nbsp;·&nbsp; Performance &nbsp;·&nbsp; Schema &amp; AI search</div>
+              <p>A booking site for a three-time DMC Canadian Champion turntablist, replacing a 2018 Squarespace fan page that had no headline and an empty meta description on every page. Written for the four people who actually book her, with one action everywhere: Check availability. Built in Astro with zero layout shift and 7.6 KB of JavaScript, structured data generated from the same files the pages render, pages in English, French, and Brazilian Portuguese, and a custom editor that saves straight to the code.</p>
+              <details class="story">
+                <summary>Why, how, what broke</summary>
+                <dl>
+                  <dt>Why</dt><dd>Her old site talked to fans. The people who book DJs, planners, promoters, and brands, couldn't find her strongest credential.</dd>
+                  <dt>How</dt><dd>Wrote the brief around four buyers, built the identity from her real brand files, and generated the search and AI markup from one source of truth so it can't drift from the page.</dd>
+                  <dt>What broke</dt><dd>The rotating hero's hidden frames counted as the largest paint until they were made fully transparent, the scroll reveal hid the hero's own button, and the brief's gold palette didn't match her actual signature, which is sand on teal.</dd>
+                  <dt>Next time</dt><dd>Start from the client's real brand files, not a description of them.</dd>
+                </dl>
+              </details>
+              <a class="case-link" href="/deejay-tjr-case-study"
+                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
+                Case Study &rarr;</a>
+            </div>
+          </div>
+
 
           <!-- 06 The Jersey City Sound -->
           <div class="project-card">
@@ -2290,87 +2335,39 @@
           </div>
 
 
-          <!-- Holland Tunnel Gallery -->
+          <!-- 04 DMC Canada -->
           <div class="project-card">
             <div class="mockup"
-              style="cursor:pointer;background:#faf8f6;border:1px solid rgba(231,93,24,0.35);padding:0;overflow:hidden;line-height:0;"
-              onclick="window.location='/holland-tunnel-gallery-case-study'">
-              <img src="images/htg-redesign-home.webp" alt="Holland Tunnel Gallery home page with the show title Unframed in large black type beside a wall of landscape paintings" width="2160" height="1350" loading="lazy" decoding="async"
-                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
-            <div class="info">
-              <h2>Holland Tunnel <em>Gallery</em></h2>
-              <div class="tags">Gallery website &nbsp;·&nbsp; Artist archive &nbsp;·&nbsp; Data visualization &nbsp;·&nbsp; Redesign</div>
-              <p>A redesign and Astro rebuild for a gallery that started in a Williamsburg garden shed in 1997 and now runs shows, concerts and films in Newburgh, NY. One data file per artist drives their record, every show page, a connection wheel on each profile, and a network graph of 212 connections, all drawn at build time so they work without JavaScript. Only verified profiles reach search engines, every artist gets generated share images, and the home page picks the current show by date. A poster-scale redesign, live at hollandtunnelgallery.com.</p>
-              <details class="story">
-                <summary>Why, how, what broke</summary>
-                <dl>
-                  <dt>Why</dt><dd>Twenty-nine years of shows and hundreds of artists, and the people behind them deserved more than a list of past exhibitions.</dd>
-                  <dt>How</dt><dd>Each artist's file lists their shows, and everything else (show pages, wheels, the network, the directory) is computed from that one list, so nothing can drift.</dd>
-                  <dt>What broke</dt><dd>The old orange wordmark measured 2.99:1 and failed contrast, so the site uses a slightly deeper orange and keeps orange text to 24 px and up. Photos taken from the old site came with white screenshot frames, so a script now trims them.</dd>
-                  <dt>Next time</dt><dd>Agree on the verification rules with the client before importing the archive, not after.</dd>
-                </dl>
-              </details>
-              <a class="case-link" href="/holland-tunnel-gallery-case-study"
-                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
-                Case Study &rarr;</a>
-            </div>
-          </div>
+              style="background:none;border:none;box-shadow:none;cursor:pointer;padding:0;overflow:visible;display:block;"
+              data-goto="dmc-dj-canada-case-study">
 
-          <!-- MiniMo Activities -->
-          <div class="project-card flip">
-            <div class="mockup"
-              style="cursor:pointer;background:#fdf4e9;border:1px solid rgba(31,111,106,0.3);padding:0;overflow:hidden;line-height:0;"
-              onclick="window.location='/minimo-activities-case-study'">
-              <img src="images/mm-home.webp" alt="MiniMo Activities home page with the headline Small moments. Real connection. beside the watercolor logo" width="2160" height="1350" loading="lazy" decoding="async"
-                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
-            <div class="info">
-              <h2>MiniMo <em>Activities</em></h2>
-              <div class="tags">Redesign &nbsp;·&nbsp; Next.js &nbsp;·&nbsp; WordPress migration &nbsp;·&nbsp; Interaction design</div>
-              <p>The site for two apps, MiniMo Kids and MiniMo Couples, moved off a WordPress theme and rebuilt as a static Next.js site at minimoactivities.com. A watercolor design system taken from the logo, a Moment Picker that suggests one activity for the moment a parent is actually in, all 41 old URLs kept, and connected structured data for both apps and every article.</p>
-              <details class="story">
-                <summary>Why, how, what broke</summary>
-                <dl>
-                  <dt>Why</dt><dd>Tired parents don't browse a library. They need one idea that fits right now, and the old theme couldn't give them that.</dd>
-                  <dt>How</dt><dd>A static export with no server to maintain, a design system built from the logo's own colors, and a picker that treats answers as hard limits.</dd>
-                  <dt>What broke</dt><dd>The first picker always returned something, including crafts for parents in a car. It now says so honestly when nothing fits. WordPress dates without time zones caused 36 sitemap errors until a date formatter fixed them.</dd>
-                  <dt>Next time</dt><dd>Write the picker's rules with the client before building the ranking.</dd>
-                </dl>
-              </details>
-              <a class="case-link" href="/minimo-activities-case-study"
-                style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
-                Case Study &rarr;</a>
-            </div>
-          </div>
+              <!-- mockup image -->
+              <div style="line-height:0;">
+                <img src="images/dmc_pro_mockup.webp" alt="DMC Canada desktop and mobile mockup" loading="lazy" decoding="async"
+                  style="width:100% !important;height:auto !important;min-height:unset !important;display:block;object-fit:unset;mix-blend-mode:multiply;">
+              </div>
 
-          <!-- Soul Shades -->
-          <div class="project-card">
-            <div class="mockup"
-              style="cursor:pointer;background:#0a0805;border:1px solid rgba(198,160,122,0.35);padding:0;overflow:hidden;line-height:0;"
-              onclick="window.location='/soul-shades-case-study'">
-              <img src="images/ss-home.webp" alt="Soul Shades home page with the wordmark in large raised letters and buttons to book the duo and hear the single Get Up" width="2160" height="1350" loading="lazy" decoding="async"
-                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
             </div>
             <div class="info">
-              <h2>Soul <em>Shades</em></h2>
-              <div class="tags">Booking site &nbsp;·&nbsp; Music store &nbsp;·&nbsp; React &nbsp;·&nbsp; Schema &amp; AI search</div>
-              <p>Booking home and label site for a New York duo, DJ DX and Julie Schatz, at soulshadesmusic.com. A booking flow with spam filtering, a pay-what-you-want Stripe store, a release page for the single Get Up, every route prerendered so search engines and AI crawlers can read it, and an MCP server that lets AI assistants read prices and send inquiries.</p>
+              <h2>DMC Canada <em>'26</em></h2>
+              <div class="tags">UI/UX design &nbsp;·&nbsp; Custom code on Squarespace &nbsp;·&nbsp; E-commerce &nbsp;·&nbsp; Brand
+                system</div>
+              <p>Sole designer and developer for the Canadian division of the DMC World DJ Championships, shipped in a
+                1-week sprint. The client runs on Squarespace, so I designed the full brand system and built it as custom
+                code on top of the platform: a dark competition theme, injected hero, contact panel, and live ticker, with
+                the shop and ticketing wired to Stripe, Apple Pay, and Google Pay.</p>
               <details class="story">
                 <summary>Why, how, what broke</summary>
                 <dl>
-                  <dt>Why</dt><dd>One site had to book corporate work, sell music to fans, and launch a release without the three getting in each other's way.</dd>
-                  <dt>How</dt><dd>React and Vite on Vercel, prerendered to static HTML, with the server deciding what a buyer gets and one connected graph of structured data.</dd>
-                  <dt>What broke</dt><dd>The first store let the browser name the files being bought, so an edited request could buy anything for $3. The server decides now. Orders of four or more tracks also hit Stripe's 500-character limit on order data.</dd>
-                  <dt>Next time</dt><dd>Prerender from day one instead of after launch.</dd>
+                  <dt>Why</dt><dd>The event needed ticketing, merch, and registration under one dark, competition-ready brand before a hard deadline.</dd>
+                  <dt>How</dt><dd>The client runs on Squarespace, so I reskinned the whole site through custom header code injection: dark theme, Bebas Neue and Barlow, DMC red, an injected hero, contact panel, and ticker. Payments run through Squarespace checkout with Stripe, Apple Pay, and Google Pay connected. Shipped in about a week.</dd>
+                  <dt>What broke</dt><dd>Working inside Squarespace means fighting its markup. Every custom element sits on top of a template I don't control, so selectors can break when the platform updates.</dd>
+                  <dt>Next time</dt><dd>Push for a custom build the client owns, so the design isn't at the mercy of the platform.</dd>
                 </dl>
               </details>
-              <a class="case-link" href="/soul-shades-case-study"
+              <a class="case-link" href="/dmc-dj-canada-case-study" data-goto="dmc-dj-canada-case-study"
                 style="all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);border-bottom:1px solid transparent;transition:border-color .15s;margin-top:4px;">View
-                Case Study &rarr;</a>
+                Case Study →</a>
             </div>
           </div>
         </div>
@@ -2634,14 +2631,14 @@
                   <span style="width:13px;height:13px;border-radius:50%;background:#ffbd2e;display:block;"></span>
                   <span style="width:13px;height:13px;border-radius:50%;background:#28c840;display:block;"></span>
                   <span
-                    style="flex:1;background:#3a3a3d;border-radius:6px;padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a0a0a8;max-width:260px;">dmcdjcanada.com</span>
+                    style="flex:1;background:#3a3a3d;border-radius:6px;padding:5px 12px;font-family:'JetBrains Mono',monospace;font-size:10px;color:#a0a0a8;max-width:260px;">DMC Canada &rsquo;26</span>
                 </div>
                 <video id="vid-desktop-cs" loop muted playsinline preload="metadata"
                   style="width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top;cursor:pointer;">
                   <source src="images/dmc_desktop_raw.mp4" type="video/mp4">
                 </video>
               </div>
-              <div class="cs-img-caption">Desktop · live site scroll · dmcdjcanada.com</div>
+              <div class="cs-img-caption">Desktop · site scroll</div>
             </div>
             <div class="cs-text">
               <h2 class="cs-section-title">Fragmented Legacy Platform</h2>
@@ -2753,7 +2750,7 @@
           <div class="cs-section-label">Outcomes</div>
           <h2 class="cs-section-title">Sprint Results</h2>
           <p class="cs-section-body">Delivered under a hard event deadline. Stakeholder sign-off in a single design review. No revision rounds on visual direction.</p>
-          <div style="margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;">
+          <div style="margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0, 1fr));gap:14px;">
             <div style="background:var(--content-2);border:1px solid var(--edge);border-radius:12px;padding:18px 20px;">
               <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);margin-bottom:8px;">Sprint Duration</div>
               <div style="font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-0.02em;">6 days</div>
@@ -2789,7 +2786,7 @@
         <div style="margin-top:32px;max-width:600px;">
           <div class="aside-note" style="border-left:1px solid var(--edge);padding-left:24px;font-family:inherit;font-style:normal;font-size:inherit;">
 
-            <p style="font-family:'Fraunces',serif;font-style:italic;font-size:22px;line-height:1.4;color:var(--ink);margin:0 0 28px;">Open to Senior Product Designer and Design Engineer roles in New York or remote. Recruiters and hiring managers, I reply within one business day.</p>
+            <p style="font-family:'Fraunces',serif;font-style:italic;font-size:22px;line-height:1.4;color:var(--ink);margin:0 0 28px;">Open to Design Engineer and Product Designer roles in New York or remote. Recruiters and hiring managers, I reply within one business day.</p>
 
             <form id="contact-form" action="https://formspree.io/f/xreroazy" method="POST" style="display:flex;flex-direction:column;gap:0;">
               <input type="hidden" id="cf-intent-hidden" name="intent" value="Role opportunity">
@@ -3089,13 +3086,13 @@
     /* ── Purposeful Motion ── */
 
     /* 1. Staggered card entrance */
-    .project-card {
+    html.js .project-card {
       opacity: 0;
       transform: translateY(24px);
       transition: opacity .5s ease, transform .5s ease;
     }
 
-    .project-card.card-visible {
+    html.js .project-card.card-visible {
       opacity: 1;
       transform: translateY(0);
     }

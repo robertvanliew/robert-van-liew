@@ -138,7 +138,7 @@
     color: var(--ink-faint);
   }
   .nav-tag {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -187,7 +187,7 @@
   }
   .project-tags span {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-soft);
@@ -198,7 +198,7 @@
 
   .cs-intro {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 48px;
     align-items: start;
     margin-bottom: 56px;
@@ -216,7 +216,7 @@
   .cs-meta-list { display: flex; flex-direction: column; gap: 18px; }
   .cs-meta-item .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -233,7 +233,7 @@
   .cs-section { margin-bottom: 60px; }
   .cs-section-label {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -306,14 +306,14 @@
   .schema-grid {
     margin-top: 24px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .schema-pill {
     border: 1px solid var(--edge-soft);
     border-radius: 8px;
     padding: 14px 18px;
-    background: #fff;
+    background: #fbfcfa;
   }
   .schema-pill .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
@@ -338,14 +338,14 @@
 
   .flow-card {
     margin-top: 28px;
-    background: #fff;
+    background: #fbfcfa;
     border: 1px solid var(--edge-soft);
     border-radius: 14px;
     padding: 28px;
   }
   .flow-row {
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 130px minmax(0, 1fr);
     gap: 18px;
     padding: 16px 0;
     border-bottom: 1px solid var(--edge-soft);
@@ -355,7 +355,7 @@
   .flow-row:first-child { padding-top: 0; }
   .flow-step {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
@@ -406,11 +406,11 @@
     nav { padding: 12px 20px; }
     .nav-crumb { display: none; }
     .page { padding: 36px 20px 80px; }
-    .cs-intro { grid-template-columns: 1fr; gap: 28px; }
-    .schema-grid { grid-template-columns: 1fr; }
-    .flow-row { grid-template-columns: 1fr; gap: 6px; }
+    .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .schema-grid { grid-template-columns: minmax(0, 1fr); }
+    .flow-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .figure-frame { padding: 20px 16px; }
-    .figure-frame pre { font-size: 10.5px; }
+    .figure-frame pre { font-size: 11px; }
   }
 </style>
 <style>
@@ -426,6 +426,7 @@
 </style>
 
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="cs-polish.css">
 </head>
 <body>
 
@@ -453,6 +454,13 @@
     <span>Share Images</span>
     <span>Redesign</span>
   </div>
+
+  <figure class="cs-figure cs-lead">
+      <div class="cs-figure__frame">
+        <img fetchpriority="high" src="images/htg-redesign-home.webp" alt="Holland Tunnel home page: a black status bar with opening hours, a left-aligned orange wordmark, and the show title Unframed in very large black type beside a wall of landscape paintings" width="2160" height="1350" decoding="async">
+      </div>
+      <figcaption class="cs-figure__caption">The home page. The status bar answers whether the gallery is open before anything else.</figcaption>
+    </figure>
 
   <div class="cs-intro">
     <div class="cs-desc">
@@ -527,12 +535,6 @@
     <p class="cs-section-body">The first rebuild kept the gallery's existing look: its orange, Bebas Neue and Montserrat, and a centered header like the Squarespace site's. The redesign that launched keeps all three brand elements and changes how boldly they're used. The show title becomes the headline at poster scale. A left-aligned masthead with a single Visit button replaces the centered stack of links. A bar across the top answers the first question every visitor has: is it open? Programs read as one list (the music nights, Cinema Club and school visits), recent shows get their own row, and a block for the 51 artists and musicians leads into the archive.</p>
     <p class="cs-section-body">Contrast set the rules. The orange measures 3.5:1 on white, enough for large type but not for body text, so orange is used for fills and type of 24 px and up. The rental band is orange with black text instead of white, and labels use a darker gray that passes at small sizes. Corners are square and nothing has a shadow, like white gallery walls and printed posters.</p>
 
-    <figure class="cs-figure">
-      <div class="cs-figure__frame">
-        <img src="images/htg-redesign-home.webp" alt="Holland Tunnel home page: a black status bar with opening hours, a left-aligned orange wordmark, and the show title Unframed in very large black type beside a wall of landscape paintings" width="2160" height="1350" loading="lazy" decoding="async">
-      </div>
-      <figcaption class="cs-figure__caption">The home page. The status bar answers whether the gallery is open before anything else.</figcaption>
-    </figure>
 
     <figure class="cs-figure cs-figure--phone">
       <div class="cs-figure__frame">

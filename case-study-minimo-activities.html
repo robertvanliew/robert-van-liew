@@ -154,7 +154,7 @@
     color: var(--ink-faint);
   }
   .nav-tag {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -203,7 +203,7 @@
   }
   .project-tags span {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-soft);
@@ -214,7 +214,7 @@
 
   .cs-intro {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 48px;
     align-items: start;
     margin-bottom: 56px;
@@ -232,7 +232,7 @@
   .cs-meta-list { display: flex; flex-direction: column; gap: 18px; }
   .cs-meta-item .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -249,7 +249,7 @@
   .cs-section { margin-bottom: 60px; }
   .cs-section-label {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -322,14 +322,14 @@
   .schema-grid {
     margin-top: 24px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .schema-pill {
     border: 1px solid var(--edge-soft);
     border-radius: 8px;
     padding: 14px 18px;
-    background: #fff;
+    background: #fbfcfa;
   }
   .schema-pill .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
@@ -354,14 +354,14 @@
 
   .flow-card {
     margin-top: 28px;
-    background: #fff;
+    background: #fbfcfa;
     border: 1px solid var(--edge-soft);
     border-radius: 14px;
     padding: 28px;
   }
   .flow-row {
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 130px minmax(0, 1fr);
     gap: 18px;
     padding: 16px 0;
     border-bottom: 1px solid var(--edge-soft);
@@ -371,7 +371,7 @@
   .flow-row:first-child { padding-top: 0; }
   .flow-step {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
@@ -422,11 +422,11 @@
     nav { padding: 12px 20px; }
     .nav-crumb { display: none; }
     .page { padding: 36px 20px 80px; }
-    .cs-intro { grid-template-columns: 1fr; gap: 28px; }
-    .schema-grid { grid-template-columns: 1fr; }
-    .flow-row { grid-template-columns: 1fr; gap: 6px; }
+    .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .schema-grid { grid-template-columns: minmax(0, 1fr); }
+    .flow-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .figure-frame { padding: 20px 16px; }
-    .figure-frame pre { font-size: 10.5px; }
+    .figure-frame pre { font-size: 11px; }
   }
 </style>
 <style>
@@ -441,6 +441,7 @@
   @media (max-width: 640px) { h1.title { font-family: "Fraunces", "Fraunces Fallback", serif; } }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="cs-polish.css">
 </head>
 <body>
 
@@ -468,6 +469,13 @@
     <span>Schema &amp; AI Search</span>
   </div>
 
+  <figure class="cs-figure cs-lead">
+      <div class="cs-figure__frame">
+        <img fetchpriority="high" src="images/mm-home.webp" alt="The minimoactivities.com home page: the headline Small moments. Real connection. with a hand-drawn underline beside the watercolor logo, and buttons to find an idea or get the apps" width="2160" height="1350" decoding="async">
+      </div>
+      <figcaption class="cs-figure__caption">The home page. One action color, and a headline written for tired parents and busy couples.</figcaption>
+    </figure>
+
   <div class="cs-intro">
     <div class="cs-desc">
       MiniMo Activities makes two apps: MiniMo Kids, with short screen-free activities for parents of young children, and MiniMo Couples, with low-pressure ways for couples to reconnect. The website sells both apps and publishes free activity ideas and guides. It ran on a WordPress theme hosted on SiteGround. I redesigned it and rebuilt it as a static Next.js site at <a href="https://minimoactivities.com/" target="_blank" rel="noopener">minimoactivities.com</a>, kept every one of its 41 existing URLs, and added a picker that suggests one activity for the moment you are actually in.
@@ -487,12 +495,6 @@
     <h2 class="cs-section-title">A Watercolor System Taken From the Logo</h2>
     <p class="cs-section-body">The brand already had its best asset: a soft watercolor logo. The design system starts there. The page background is the exact cream of the logo, and the palette is pulled from its brush strokes: peach, clay, sage, and a warm mimosa yellow. One deep teal is the only color used for actions, so every button and link reads the same way across the site. Kids pages lean peach and clay, Couples pages lean sage and mimosa, so you always know which app a page is about.</p>
     <p class="cs-section-body">Headings are set in Fraunces, a soft serif, and body text in Nunito, a rounded sans that matches the apps themselves. A light paper grain sits over the page, the hero headline gets a hand-drawn underline, and the logo is used as decoration rather than just a mark. Every color pair has its contrast ratio written next to the design token, and the teal measures 5.6:1 against the cream.</p>
-    <figure class="cs-figure">
-      <div class="cs-figure__frame">
-        <img src="images/mm-home.webp" alt="The minimoactivities.com home page: the headline Small moments. Real connection. with a hand-drawn underline beside the watercolor logo, and buttons to find an idea or get the apps" width="2160" height="1350" loading="lazy" decoding="async">
-      </div>
-      <figcaption class="cs-figure__caption">The home page. One action color, and a headline written for tired parents and busy couples.</figcaption>
-    </figure>
   </div>
 
   <div class="cs-section">

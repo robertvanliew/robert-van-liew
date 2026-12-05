@@ -134,7 +134,7 @@
     color: var(--ink-faint);
   }
   .nav-tag {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -183,7 +183,7 @@
   }
   .project-tags span {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-soft);
@@ -194,7 +194,7 @@
 
   .cs-intro {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 48px;
     align-items: start;
     margin-bottom: 56px;
@@ -212,7 +212,7 @@
   .cs-meta-list { display: flex; flex-direction: column; gap: 18px; }
   .cs-meta-item .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -229,7 +229,7 @@
   .cs-section { margin-bottom: 60px; }
   .cs-section-label {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -274,14 +274,14 @@
   .schema-grid {
     margin-top: 24px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .schema-pill {
     border: 1px solid var(--edge-soft);
     border-radius: 8px;
     padding: 14px 18px;
-    background: #fff;
+    background: #fbfcfa;
   }
   .schema-pill .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
@@ -306,14 +306,14 @@
 
   .flow-card {
     margin-top: 28px;
-    background: #fff;
+    background: #fbfcfa;
     border: 1px solid var(--edge-soft);
     border-radius: 14px;
     padding: 28px;
   }
   .flow-row {
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 130px minmax(0, 1fr);
     gap: 18px;
     padding: 16px 0;
     border-bottom: 1px solid var(--edge-soft);
@@ -323,7 +323,7 @@
   .flow-row:first-child { padding-top: 0; }
   .flow-step {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
@@ -419,12 +419,13 @@
     nav { padding: 12px 20px; }
     .nav-crumb { display: none; }
     .page { padding: 36px 20px 80px; }
-    .cs-intro { grid-template-columns: 1fr; gap: 28px; }
-    .schema-grid { grid-template-columns: 1fr; }
-    .flow-row { grid-template-columns: 1fr; gap: 6px; }
+    .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .schema-grid { grid-template-columns: minmax(0, 1fr); }
+    .flow-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="cs-polish.css">
 </head>
 <body>
 
@@ -453,6 +454,13 @@
     <span>Rebrand &amp; Migration</span>
     <span>End-to-End</span>
   </div>
+
+  <figure class="cs-figure cs-lead">
+      <div class="cs-figure__frame">
+        <img fetchpriority="high" src="images/bb-home.webp" alt="The Bangin' and Beats home page: the gold rope logo over a crowd photo, the headline The Ultimate Hip-Hop and R&amp;B 90s and 00s Interactive Throwback Experience, and Get Tickets and Book a Private Party buttons" width="2160" height="1350" decoding="async">
+      </div>
+      <figcaption class="cs-figure__caption">The rebuilt home page at banginandbeats.com. The logo sets the whole palette: pearl white, braided gold, and black.</figcaption>
+    </figure>
 
   <div class="cs-intro">
     <div class="cs-desc">
@@ -605,12 +613,6 @@
     <h2 class="cs-section-title">New Name, Same Rankings</h2>
     <p class="cs-section-body">Take Me Back Bingo couldn't be trademarked, so the brand had to change its name while it was already selling tickets and ranking in search. It became Bangin' &amp; Beats&trade;, and I rebuilt the whole website around the new logo: glossy white balloon letters wrapped in a braided gold rope. The cassette and J-card identity belonged to the old name, so it was retired, not recolored. The new system is black lacquer, braided gold, and crimson for VIP and private-party moments, carrying the owner's new copy, a strictly 30 &amp; Up audience, and $35 tickets as the one primary action on every screen.</p>
 
-    <figure class="cs-figure">
-      <div class="cs-figure__frame">
-        <img src="images/bb-home.webp" alt="The Bangin' and Beats home page: the gold rope logo over a crowd photo, the headline The Ultimate Hip-Hop and R&amp;B 90s and 00s Interactive Throwback Experience, and Get Tickets and Book a Private Party buttons" width="2160" height="1350" loading="lazy" decoding="async">
-      </div>
-      <figcaption class="cs-figure__caption">The rebuilt home page at banginandbeats.com. The logo sets the whole palette: pearl white, braided gold, and black.</figcaption>
-    </figure>
 
     <p class="cs-section-body" style="margin-top:28px;">The in-browser game was renamed with the brand. It is now THE BEAT BOARD&trade;: columns spell B-E-A-T-S, the center square reads BANGIN', and a completed line ends with the shout &ldquo;THAT'S BANGIN'!&rdquo; The rounds were narrowed to four eras, 90s Rap, 90s R&amp;B, 2000s Hip-Hop, and 2000s Slow Jams. The game engine carried over. Everything a player sees changed.</p>
 

@@ -154,7 +154,7 @@
     color: var(--ink-faint);
   }
   .nav-tag {
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -203,7 +203,7 @@
   }
   .project-tags span {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10.5px;
+    font-size: 11px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-soft);
@@ -214,7 +214,7 @@
 
   .cs-intro {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 48px;
     align-items: start;
     margin-bottom: 56px;
@@ -232,7 +232,7 @@
   .cs-meta-list { display: flex; flex-direction: column; gap: 18px; }
   .cs-meta-item .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -249,7 +249,7 @@
   .cs-section { margin-bottom: 60px; }
   .cs-section-label {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
     color: var(--ink-faint);
@@ -322,14 +322,14 @@
   .schema-grid {
     margin-top: 24px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
   }
   .schema-pill {
     border: 1px solid var(--edge-soft);
     border-radius: 8px;
     padding: 14px 18px;
-    background: #fff;
+    background: #fbfcfa;
   }
   .schema-pill .k {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
@@ -354,14 +354,14 @@
 
   .flow-card {
     margin-top: 28px;
-    background: #fff;
+    background: #fbfcfa;
     border: 1px solid var(--edge-soft);
     border-radius: 14px;
     padding: 28px;
   }
   .flow-row {
     display: grid;
-    grid-template-columns: 130px 1fr;
+    grid-template-columns: 130px minmax(0, 1fr);
     gap: 18px;
     padding: 16px 0;
     border-bottom: 1px solid var(--edge-soft);
@@ -371,7 +371,7 @@
   .flow-row:first-child { padding-top: 0; }
   .flow-step {
     font-family: "JetBrains Mono", "JBM Fallback", monospace;
-    font-size: 10px;
+    font-size: 11px;
     letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--accent);
@@ -422,11 +422,11 @@
     nav { padding: 12px 20px; }
     .nav-crumb { display: none; }
     .page { padding: 36px 20px 80px; }
-    .cs-intro { grid-template-columns: 1fr; gap: 28px; }
-    .schema-grid { grid-template-columns: 1fr; }
-    .flow-row { grid-template-columns: 1fr; gap: 6px; }
+    .cs-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .schema-grid { grid-template-columns: minmax(0, 1fr); }
+    .flow-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .figure-frame { padding: 20px 16px; }
-    .figure-frame pre { font-size: 10.5px; }
+    .figure-frame pre { font-size: 11px; }
   }
 </style>
 <style>
@@ -441,6 +441,7 @@
   @media (max-width: 640px) { h1.title { font-family: "Fraunces", "Fraunces Fallback", serif; } }
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
+<link rel="stylesheet" href="cs-polish.css">
 </head>
 <body>
 
@@ -468,6 +469,13 @@
     <span>Schema &amp; AI Search</span>
   </div>
 
+  <figure class="cs-figure cs-lead">
+      <div class="cs-figure__frame">
+        <img fetchpriority="high" src="images/ss-home.webp" alt="The soulshadesmusic.com home page: the Soul Shades wordmark in large raised letters, the line Blending genres, creating moods, and buttons to book Soul Shades and hear the new release Get Up" width="2160" height="1350" decoding="async">
+      </div>
+      <figcaption class="cs-figure__caption">The home page. Gold appears only on the wordmark and the main actions.</figcaption>
+    </figure>
+
   <div class="cs-intro">
     <div class="cs-desc">
       Soul Shades is a New York duo formed in 2024: DJ DX on the decks and Julie Schatz on violin, piano, and vocals. They play weddings, corporate events, private parties, and club nights. I designed and built <a href="https://soulshadesmusic.com/" target="_blank" rel="noopener">soulshadesmusic.com</a> as their booking home and label site. It does three jobs: turn visitors into booking inquiries, sell their music, and launch their single Get Up. I have also built separate sites for both members, <a href="/julie-schatz-case-study">Julie Schatz Music</a> and DJ DX.
@@ -487,12 +495,6 @@
     <h2 class="cs-section-title">Dark, Warm, and Gold Only Where It Counts</h2>
     <p class="cs-section-body">The site runs on a near-black with a fine grain, which suits stage photos and a duo that plays at night. Gold is held back on purpose. It appears only on the wordmark, the main actions, prices, and whichever track is playing, so it always means something. The wordmark is set in Bebas Neue, the body in Barlow Condensed, and Instrument Serif adds a softer accent for quotes. Every animation has a reduced-motion version.</p>
     <p class="cs-section-body">One early bug was easy to miss: the hero heading read "Soul Soul Shades Shades" to screen readers and search engines, because the raised 3D edge on the letters was made from a duplicate copy of each word. The edge is now drawn entirely in CSS, so the heading says what it should.</p>
-    <figure class="cs-figure">
-      <div class="cs-figure__frame">
-        <img src="images/ss-home.webp" alt="The soulshadesmusic.com home page: the Soul Shades wordmark in large raised letters, the line Blending genres, creating moods, and buttons to book Soul Shades and hear the new release Get Up" width="2160" height="1350" loading="lazy" decoding="async">
-      </div>
-      <figcaption class="cs-figure__caption">The home page. Gold appears only on the wordmark and the main actions.</figcaption>
-    </figure>
   </div>
 
   <div class="cs-section">

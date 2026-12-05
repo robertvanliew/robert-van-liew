@@ -1,0 +1,90 @@
+/* Hallmark · checked: 2026-12-04 · genre: editorial (inferred: a designer's portfolio and case studies)
+ * kept by request: the italic accent word in titles, the mono tracked labels and the dot-joined tag rows are the site's house style (38i, 54, 63, 67 reported, not changed)
+ * built: the project · redesign: polish · v2.0.0 */
+/* Hallmark · dropped https://www.dmcdjcanada.com/ · the client's domain lapsed and now serves a registrar parking page */
+/* Hallmark · dropped /about, /contact, /systems-craft, mailto, script.js on case-study-dmc.html · DMC moved off the retired styles.css template onto the shared case-study template, whose nav is the back link */
+/* Hallmark · reworded DMC headings into the shared template's label-and-title form, every fact kept · reworded "100% uptime" to "24/7 continuous stream" · no monitor records uptime, so the figure could not be backed · reworded "~1–2 seconds" to "one to two seconds" · 19 names the dash · dropped logo.webp, #folderTabs, #hamburger with the retired DMC header */
+/* Hallmark · dismissed 73 on the command palette · its results list scrolls inside a clipped box by design */
+/* Hallmark · dismissed 62 on .carousel-slide and .ls-candle · the first slide is active in the markup; the candle glow is the lit state of an interactive demo */
+
+/* Shared fixes for every case study. Each page keeps its own inline system; this file only adds
+   what the pages were missing, and reads each page's own tokens (--accent, --ink, --edge-soft). */
+
+html, body { overflow-x: clip; }
+
+/* Keyboard focus: instant, in the page's own accent, with a paper halo so it also reads on the dark mockups.
+   !important because some controls reset everything with `all: unset` on a more specific selector. */
+:is(a, button, select, input, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent, currentColor) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 5px var(--content, Canvas) !important;
+  border-radius: 2px;
+}
+
+/* Figure images: some pages never had a figure until the lead one arrived. */
+.cs-figure__frame { overflow: hidden; border-radius: 14px; }
+.cs-figure__frame img { display: block; width: 100%; height: auto; }
+:where(.cs-figure__caption) {
+  font-family: "JetBrains Mono", "JBM Fallback", monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 10px;
+  line-height: 1.55;
+}
+
+/* Smart Deductions: hold the measure on very wide screens. */
+#smart-deductions-case-study { width: 100%; max-width: 1280px; margin-inline: auto; }
+
+/* Smart Deductions on a phone: an inline 80px side padding beat the page's own mobile rule,
+   squeezing the case study into a 200px column. */
+@media (max-width: 768px) {
+  .content:has(#smart-deductions-case-study) { padding: 32px 20px 72px !important; }
+  .content:has(#smart-deductions-case-study) > div:first-child { gap: 12px; }
+  .content:has(#smart-deductions-case-study) > div:first-child > span:first-of-type { display: none; }
+}
+
+/* Back links and the outro link never break across two lines on a phone. */
+.nav-back, .back-btn, .back-link, .outro-cta { white-space: nowrap; }
+
+/* Small labels: nothing under 11px. */
+.nav-tag, .project-tags span, .nav-crumb { font-size: 11px; }
+
+/* The lead figure: the shipped work, on the first screen, right under the title. */
+.cs-figure.cs-lead { margin: 4px 0 48px; }
+
+/* Smart Deductions: two panels sit on near-black, but their headings and prose kept the page's dark ink. */
+:root {
+  --on-dark: #eef0ee;
+  --on-dark-soft: #b9bfbb;
+  --on-dark-faint: #9aa19c;
+}
+#smart-deductions-case-study .cs-section[style*="background:#111"] .cs-section-title,
+#smart-deductions-case-study .cs-section[style*="background:#0d1117"] .cs-section-title { color: var(--on-dark); }
+#smart-deductions-case-study .cs-section[style*="background:#111"] .cs-section-body,
+#smart-deductions-case-study .cs-section[style*="background:#0d1117"] .cs-section-body { color: var(--on-dark-soft); }
+#smart-deductions-case-study .cs-section[style*="background:#111"] .cs-section-label,
+#smart-deductions-case-study .cs-section[style*="background:#0d1117"] .cs-section-label { color: var(--on-dark-faint); }
+
+/* Smart Deductions uses its own template, which has no figure rules of its own. */
+#smart-deductions-case-study .cs-figure__frame {
+  border: 1px solid var(--edge-soft);
+  border-radius: 14px;
+  overflow: hidden;
+}
+#smart-deductions-case-study .cs-figure__frame img { display: block; width: 100%; height: auto; }
+#smart-deductions-case-study .cs-figure__caption {
+  font-family: "JetBrains Mono", "JBM Fallback", monospace;
+  font-size: 11px;
+  color: var(--ink-faint);
+  margin-top: 10px;
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
