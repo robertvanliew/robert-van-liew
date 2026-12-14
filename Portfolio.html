@@ -2880,12 +2880,21 @@
                   btn.disabled = true;
                   if (looksLikeSpam()) { showSent(); return; }
                   btn.textContent = 'Sending…';
-                  const data = new FormData(form);
+                  // Sent through /api/contact (Resend, from design@robertvanliew.com).
+                  // Without JavaScript the form still posts straight to Formspree.
+                  const payload = {
+                    intent: form.elements.intent.value,
+                    name: form.elements.name.value,
+                    email: form.elements.email.value,
+                    message: form.elements.message.value,
+                    _gotcha: form.elements._gotcha.value,
+                    _t: Date.now() - loadedAt
+                  };
                   try {
-                    const res = await fetch(form.action, {
+                    const res = await fetch('/api/contact', {
                       method: 'POST',
-                      body: data,
-                      headers: { 'Accept': 'application/json' }
+                      body: JSON.stringify(payload),
+                      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }
                     });
                     if (res.ok) {
                       showSent();
