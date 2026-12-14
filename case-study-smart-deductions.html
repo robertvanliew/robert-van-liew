@@ -3075,6 +3075,20 @@
             </div>
           </div>
 
+          <!-- ── AI ASSISTANTS · MCP SERVER ── -->
+          <div class="cs-section">
+            <div class="cs-section-label">AI Assistants · MCP Server</div>
+            <h2 class="cs-section-title">The Same Engine, Inside Claude</h2>
+            <p class="cs-section-body">People already ask AI assistants about their taxes, so I packaged the Smart Deductions engine as an MCP server, the standard way for assistants like Claude and Cursor to use a tool directly. You point the assistant at your statements, it reads them on your own computer, and it walks you through each merchant: Starbucks, 14 charges, $96, business meals or personal?</p>
+            <p class="cs-section-body">The design rule from the web app carries over: the assistant suggests, you decide. Only categories you confirm are totaled, meals are limited to 50%, transfers and card payments are excluded, and anything the engine isn't sure about is marked Needs Review instead of guessed. The server makes no network requests, so statements never leave the machine.</p>
+            <ul class="cs-section-body" style="padding-left:20px;">
+              <li><code>parse_statement</code> reads PDF, CSV, OFX/QFX, or ZIP statements and groups transactions by merchant with a suggested Schedule C category</li>
+              <li><code>categorize_transactions</code> suggests a category, line, and deductible percentage for transactions pasted as text</li>
+              <li><code>schedule_c_summary</code> totals confirmed transactions by Schedule C line, lists what was excluded, and can save CSV files</li>
+              <li><code>tax_reference</code> answers 1099 thresholds, mileage rates, meals, home office, and estimated tax questions with IRS sources</li>
+            </ul>
+          </div>
+
           <!-- ── 07 TRADE-OFFS ── -->
           <div class="cs-section">
             <div class="cs-section-label">Trade-offs &amp; Constraints</div>
