@@ -49,7 +49,7 @@
         {
           "@type": "Question",
           "name": "Is the music website audit free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. There is no sign-up and no email required to see your results. You only share your details if you want Robert Van Liew to fix what the audit finds." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your score, everything that already works and the top half of the fixes are free, with no sign-up. The full report, with every fix, paste-ready titles, descriptions and structured data code, and a PDF, is a one-time $29, credited toward any service." }
         },
         {
           "@type": "Question",
@@ -144,66 +144,6 @@
   h1.title em { font-style: italic; color: var(--accent); font-weight: 400; }
   .lede { font-size: 19px; line-height: 1.6; color: #332e24; max-width: 58ch; text-wrap: pretty; }
 
-  /* ---------- the tool ---------- */
-  .tool {
-    margin: 32px 0 64px; background: var(--card);
-    border: 1px solid var(--edge-soft); border-radius: 16px; padding: 28px;
-  }
-  .tool-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
-  .field label, .lead-form label { display: block; font-family: var(--sans); font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 8px; }
-  .input {
-    width: 100%; font: 400 17px/1.3 var(--sans); color: var(--ink);
-    background: var(--content); border: 1px solid var(--edge); border-radius: 10px;
-    padding: 14px 16px; transition: border-color .15s, box-shadow .15s;
-  }
-  .input::placeholder { color: var(--ink-faint); }
-  .input:hover { border-color: var(--ink-faint); }
-  .input:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,114,189,.18); }
-  .btn {
-    font: 700 15px/1 var(--sans); color: #fff; background: var(--accent);
-    border: 0; border-radius: 10px; padding: 16px 24px; cursor: pointer;
-    transition: background-color .15s, transform .1s; white-space: nowrap;
-  }
-  .btn:hover { background: var(--accent-ink); }
-  .btn:active { transform: translateY(1px); }
-  .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-  .btn[disabled] { opacity: .6; cursor: progress; }
-  .hint { margin-top: 10px; font-family: var(--sans); font-size: 14px; color: var(--ink-soft); }
-  .status { margin-top: 14px; font-family: var(--sans); font-size: 15px; color: var(--ink-soft); min-height: 1.4em; }
-  .status.error { color: var(--warn); }
-
-  .result { scroll-margin-top: 88px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--edge-soft); }
-  .result[hidden], .lead[hidden], .lead-done[hidden] { display: none; }
-  .score-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; align-items: center; }
-  .score { font-family: var(--serif); font-weight: 500; font-size: 88px; line-height: .9; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .score small { font-size: 22px; color: var(--ink-faint); letter-spacing: 0; }
-  .score-meta h2 { font-family: var(--serif); font-weight: 500; font-size: 26px; line-height: 1.2; margin-bottom: 6px; overflow-wrap: anywhere; }
-  .score-meta h2:focus { outline: none; }
-  .score-meta p { font-family: var(--sans); font-size: 15px; color: var(--ink-soft); overflow-wrap: anywhere; }
-  .meter { margin-top: 14px; height: 8px; background: var(--content-2); border-radius: 99px; overflow: hidden; }
-  .meter span { display: block; height: 100%; background: var(--accent); transform-origin: left center; transform: scaleX(var(--v, 0)); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
-
-  .lists { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px; margin-top: 32px; }
-  .lists h3 { font-family: var(--sans); font-weight: 700; font-size: 15px; margin-bottom: 12px; color: var(--ink); }
-  .fixes { list-style: none; counter-reset: fix; display: grid; gap: 12px; }
-  .fixes li { counter-increment: fix; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; font-family: var(--sans); font-size: 15.5px; line-height: 1.55; color: var(--ink); }
-  .fixes li::before { content: counter(fix); font-family: var(--mono); font-size: 12px; color: var(--warn); border: 1px solid currentColor; border-radius: 50%; width: 24px; height: 24px; display: grid; place-items: center; margin-top: 1px; }
-  .working { list-style: none; display: grid; gap: 8px; }
-  .working li { font-family: var(--sans); font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); padding-left: 22px; position: relative; overflow-wrap: anywhere; }
-  .working li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 10px; height: 6px; border-left: 2px solid var(--good); border-bottom: 2px solid var(--good); transform: rotate(-45deg); }
-  .note { margin-top: 24px; font-family: var(--sans); font-size: 13px; line-height: 1.6; color: var(--ink-faint); }
-
-  .lead { margin-top: 32px; background: var(--content); border: 1px solid var(--edge-soft); border-radius: 12px; padding: 24px; }
-  .lead h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin-bottom: 6px; }
-  .lead > p { font-family: var(--sans); font-size: 15px; line-height: 1.6; color: var(--ink-soft); max-width: 60ch; margin-bottom: 18px; }
-  .lead-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
-  .lead-form .full { grid-column: 1 / -1; }
-  .lead-form .input { background: var(--card); }
-  .lead-form textarea.input { min-height: 96px; resize: vertical; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .lead-done { margin-top: 32px; font-family: var(--sans); font-size: 16px; line-height: 1.6; color: var(--good); }
-  .lead-done:focus { outline: none; }
-
   /* ---------- content below the tool ---------- */
   .cs-section { margin-bottom: 60px; }
   .cs-section-title { font-family: var(--serif); font-size: 28px; font-weight: 500; color: var(--ink); margin: 0 0 10px; letter-spacing: -0.01em; }
@@ -245,6 +185,7 @@
     .meter span, .btn, .input, .cta-btn { transition: none; }
   }
 </style>
+<link rel="stylesheet" href="/audit-tool.css">
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -264,21 +205,64 @@
   </div>
 
   <h1 class="title">Free music website <em>audit</em></h1>
-  <p class="lede">Enter your website and see what a booker or a search engine sees: a score out of 100, what already works, and the fixes that would win you the most bookings. Built for musicians, DJs, bands and music event brands. No sign-up.</p>
+  <p class="lede">Enter your website and see what a booker or a search engine sees: a score out of 100, what already works, and the fixes that would win you the most bookings. Built for musicians, DJs, bands and music event brands, and you can switch to any other business type. No sign-up.</p>
 
   <section class="tool" aria-labelledby="tool-label">
-    <form class="tool-form" id="audit-form" novalidate>
+    <form class="tool-form" id="audit-form" data-source="/music-website-audit" novalidate>
+      <div class="field">
+        <label for="niche">Your business</label>
+        <select class="input" id="niche" name="niche">
+          <optgroup label="Music and events">
+            <option value="musician" selected>Musicians and bands</option>
+            <option value="dj">DJs</option>
+            <option value="entertainer">Wedding and event entertainers</option>
+            <option value="venue">Venues and event brands</option>
+            <option value="gallery">Artists and galleries</option>
+          </optgroup>
+          <optgroup label="Creative and wedding">
+            <option value="photographer">Photographers</option>
+            <option value="videographer">Videographers</option>
+            <option value="wedding">Wedding vendors (planners, florists, caterers)</option>
+          </optgroup>
+          <optgroup label="Appointment businesses">
+            <option value="salon">Salons, barbers and beauty</option>
+            <option value="tattoo">Tattoo studios</option>
+            <option value="medspa">Med spas and aesthetics</option>
+            <option value="fitness">Personal trainers, gyms and studios</option>
+            <option value="coach">Coaches and consultants</option>
+          </optgroup>
+          <optgroup label="Professional and local services">
+            <option value="law">Law firms</option>
+            <option value="dental">Dental and medical practices</option>
+            <option value="realestate">Real estate agents</option>
+            <option value="home">Home services and contractors</option>
+          </optgroup>
+          <optgroup label="Online sales">
+            <option value="ecommerce">Online stores</option>
+            <option value="restaurant">Restaurants, bars and cafes</option>
+            <option value="saas">Startups and SaaS</option>
+          </optgroup>
+          <optgroup label="Other">
+            <option value="other">Other service business</option>
+          </optgroup>
+        </select>
+      </div>
       <div class="field">
         <label for="url" id="tool-label">Your website address</label>
-        <input class="input" id="url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourname.com" required maxlength="500">
+        <input class="input" id="url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourbusiness.com" required maxlength="500">
       </div>
       <button class="btn" type="submit" id="audit-btn">Run the audit</button>
     </form>
-    <p class="hint">Works with Squarespace, Bandzoogle, Wix, WordPress and custom sites. Takes about ten seconds.</p>
-    <noscript><p class="status error">The audit needs JavaScript. You can still use the <a href="/what-to-put-on-a-dj-website">DJ website checklist</a> it is based on.</p></noscript>
+    <p class="hint">Works with Squarespace, Wix, WordPress, Shopify, Bandzoogle, Webflow and custom sites. Takes about ten seconds.</p>
+    <noscript><p class="status error">The audit needs JavaScript. You can still <a href="#lead">ask me to review your site</a>.</p></noscript>
+    <p class="notice" id="notice" role="status" hidden></p>
     <p class="status" id="status" role="status" aria-live="polite"></p>
 
     <div class="result" id="result" hidden>
+      <div class="paid-bar" id="paid-bar" hidden>
+        <span>Your full report. Bookmark this page; the link keeps working.</span>
+        <button class="btn btn-quiet" type="button" id="print-btn">Save as PDF</button>
+      </div>
       <div class="score-row">
         <div class="score" id="score">0<small>/100</small></div>
         <div class="score-meta">
@@ -289,7 +273,7 @@
       </div>
       <div class="lists">
         <div>
-          <h3>Fix first</h3>
+          <h3 id="fix-heading">Fix first</h3>
           <ol class="fixes" id="fixes"></ol>
         </div>
         <div>
@@ -297,20 +281,83 @@
           <ul class="working" id="working"></ul>
         </div>
       </div>
-      <p class="note">This checks the HTML of the page you entered, the way a search engine reads it. Anything a script loads later may not be counted.</p>
 
-      <div class="lead" id="lead">
-        <h3>Want these fixed?</h3>
-        <p>Send me this audit and I'll reply within one business day with what I'd change, a price and a timeline. Custom music websites start at $2,500, paid once.</p>
-        <form class="lead-form" id="lead-form" novalidate>
-          <div><label for="lead-name">Your name</label><input class="input" id="lead-name" name="name" autocomplete="name" required maxlength="120"></div>
-          <div><label for="lead-email">Email</label><input class="input" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
-          <div class="full"><label for="lead-note">Anything I should know? (optional)</label><textarea class="input" id="lead-note" name="note" maxlength="2000" placeholder="Who books you, what's not working, any deadline"></textarea></div>
-          <div class="hp" aria-hidden="true"><label for="lead-gotcha">Leave this empty</label><input id="lead-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-          <div class="full"><button class="btn" type="submit" id="lead-btn">Send me the audit</button></div>
-        </form>
-        <p class="status" id="lead-status" role="status" aria-live="polite"></p>
+      <div class="unlock" id="unlock" hidden>
+        <div>
+          <h3 id="unlock-title">Unlock the full report</h3>
+          <ul>
+            <li>Every fix, ranked by what wins you the most customers</li>
+            <li>Paste-ready page title, search description, headline and button wording</li>
+            <li>Structured data code written for your business, ready to paste</li>
+            <li>A PDF to keep or hand to whoever runs your site</li>
+          </ul>
+        </div>
+        <div class="buy">
+          <button class="btn" type="button" id="buy-btn">Get the full report for $29</button>
+          <p class="small">One-time payment, secure checkout by Stripe.<br>Your $29 is credited toward any service below.</p>
+          <p class="status" id="buy-status" role="status" aria-live="polite"></p>
+        </div>
       </div>
+
+      <div class="paste" id="paste" hidden>
+        <h3>Paste-ready fixes</h3>
+        <p>Replace anything in [brackets] with your details, then paste these into your site builder's SEO settings. The structured data goes in the page header (Squarespace: Settings, Advanced, Code Injection; WordPress: a header plugin; Wix: Settings, Custom Code).</p>
+        <div id="paste-items"></div>
+      </div>
+
+      <p class="note">This checks the HTML of the page you entered, the way a search engine reads it. Anything a script loads later may not be counted.</p>
+    </div>
+  </section>
+
+  <section class="cs-section" id="fix-it" aria-labelledby="fix-it-title">
+    <h2 class="cs-section-title" id="fix-it-title">Have Robert fix it</h2>
+    <p class="cs-section-body">Prefer not to do it yourself? I design and build the fixes, paid once, with no monthly fee to me. If you bought the full report, the $29 comes off any of these.</p>
+    <div class="offers">
+      <div class="offer lead-offer"><h3>Fix Sprint</h3><div class="price">from $950</div><p>I fix every issue in your report on your current site, Squarespace, Wix, WordPress or custom. Done within a week.</p><button class="ask" type="button" data-service="Fix Sprint (from $950)">Ask about this</button></div>
+      <div class="offer"><h3>SEO and Google setup</h3><div class="price">from $1,200</div><p>Titles and descriptions, structured data, Google Search Console, your Google Business Profile, speed fixes and image descriptions.</p><button class="ask" type="button" data-service="SEO and Google setup (from $1,200)">Ask about this</button></div>
+      <div class="offer"><h3>Booking makeover</h3><div class="price">from $1,500</div><p>A redesigned home page and a real inquiry form that asks the right questions and lands in your inbox.</p><button class="ask" type="button" data-service="Booking makeover (from $1,500)">Ask about this</button></div>
+      <div class="offer"><h3>New custom website</h3><div class="price">from $3,500</div><p>Full custom design and build, inquiry form, Google setup and launch. Yours to keep, no monthly fee to me.</p><button class="ask" type="button" data-service="New custom website (from $3,500)">Ask about this</button></div>
+      <div class="offer"><h3>Website and SEO launch</h3><div class="price">from $4,500</div><p>A new site plus the full SEO and Google setup, and a check-up 30 days after launch.</p><button class="ask" type="button" data-service="Website and SEO launch (from $4,500)">Ask about this</button></div>
+      <div class="offer"><h3>Custom newsletter dashboard</h3><div class="price">from $3,000</div><p>Your own branded dashboard to send newsletters instead of paying Mailchimp as your list grows. Pro, from $5,000, adds groups, automatic sequences and team logins.</p><button class="ask" type="button" data-service="Custom newsletter dashboard (from $3,000)">Ask about this</button></div>
+    </div>
+
+    <h3 class="addons-title">Add-ons</h3>
+    <table class="addons">
+      <thead><tr><th scope="col">Add-on</th><th scope="col">What you get</th><th scope="col">Price</th></tr></thead>
+      <tbody>
+        <tr><td>Professional email</td><td>you@yourbusiness.com on Google Workspace or Microsoft 365, set up so mail does not land in spam, with your old inbox moved over</td><td class="p">$350</td></tr>
+        <tr><td>Lead system</td><td>Inquiry form, an instant alert to you, an automatic reply to the lead, every lead saved to a sheet or CRM, and a 3-email follow-up</td><td class="p">from $1,200</td></tr>
+        <tr><td>Email list setup</td><td>Mailchimp or Kit, a signup form and welcome emails</td><td class="p">$600</td></tr>
+        <tr><td>Payments and deposits</td><td>Stripe checkout for deposits, tickets or merch, with Apple Pay and Google Pay</td><td class="p">from $1,000</td></tr>
+        <tr><td>Booking calendar</td><td>Cal.com or Calendly linked to your site, with reminders</td><td class="p">$350</td></tr>
+        <tr><td>Analytics and lead tracking</td><td>See which pages and sources bring you inquiries</td><td class="p">$450</td></tr>
+        <tr><td>AI assistant connection</td><td>An MCP server so ChatGPT and Claude can read your business info and send you inquiries, like the one on this site</td><td class="p">from $1,500</td></tr>
+      </tbody>
+    </table>
+
+    <div class="lead" id="lead">
+      <h3>Tell me what you need</h3>
+      <p>I'll reply within one business day with what I'd change, a price and a timeline. If you ran the audit, it's attached automatically.</p>
+      <form class="lead-form" id="lead-form" novalidate>
+        <div><label for="lead-name">Your name</label><input class="input" id="lead-name" name="name" autocomplete="name" required maxlength="120"></div>
+        <div><label for="lead-email">Email</label><input class="input" id="lead-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div><label for="lead-service">What you're interested in</label>
+          <select class="input" id="lead-service" name="service">
+            <option>Fix Sprint (from $950)</option>
+            <option>SEO and Google setup (from $1,200)</option>
+            <option>Booking makeover (from $1,500)</option>
+            <option>New custom website (from $3,500)</option>
+            <option>Website and SEO launch (from $4,500)</option>
+            <option>Custom newsletter dashboard (from $3,000)</option>
+            <option>Add-ons (email, lead system, payments, calendar, tracking, AI)</option>
+            <option>Not sure yet</option>
+          </select></div>
+        <div><label for="lead-website">Your website (optional)</label><input class="input" id="lead-website" name="website" type="text" inputmode="url" autocomplete="url" maxlength="300"></div>
+        <div class="full"><label for="lead-note">Anything I should know? (optional)</label><textarea class="input" id="lead-note" name="note" maxlength="2000" placeholder="What's not working, who your customers are, any deadline"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="lead-gotcha">Leave this empty</label><input id="lead-gotcha" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+        <div class="full"><button class="btn" type="submit" id="lead-btn">Send request</button></div>
+      </form>
+      <p class="status" id="lead-status" role="status" aria-live="polite"></p>
       <p class="lead-done" id="lead-done" tabindex="-1" hidden>Sent. I'll reply to your email within one business day. A confirmation is on its way to your inbox.</p>
     </div>
   </section>
@@ -334,7 +381,7 @@
   <section class="cs-section">
     <h2 class="cs-section-title">Frequently asked</h2>
     <div class="faq">
-      <details><summary>Is the music website audit free?</summary><p>Yes. There is no sign-up and no email required to see your results. You only share your details if you want me to fix what the audit finds.</p></details>
+      <details><summary>Is the music website audit free?</summary><p>Yes. Your score, everything that already works and the top half of the fixes are free, with no sign-up. The full report, with every fix, paste-ready titles, descriptions and structured data code, and a PDF, is a one-time $29. If you then hire me for any service, the $29 comes off.</p></details>
       <details><summary>Does it work with Squarespace, Bandzoogle, Wix and WordPress?</summary><p>Yes. The audit reads the public page the same way a search engine does, so it works on any platform, and it tells you which builder the site uses when it can tell. If you are deciding between platforms, see <a href="/squarespace-vs-bandzoogle-vs-custom">Squarespace vs Bandzoogle vs custom</a>.</p></details>
       <details><summary>Why is my score different from Google Lighthouse?</summary><p>Lighthouse measures speed and technical quality. This audit weighs what decides whether a stranger books you: a booking path, music, video, a press kit and proof count most, then search and technical basics.</p></details>
       <details><summary>Can I fix these myself?</summary><p>Often, yes. Most builders let you add a booking form, embed a mix and write a better title and description. Structured data and a fast custom design are harder on a builder, and that is usually where a custom site pays off. The <a href="/musician-website-cost">musician website cost guide</a> lays out the options.</p></details>
@@ -349,92 +396,6 @@
 
 </main>
 
-<script>
-(function () {
-  var loadedAt = Date.now();
-  var form = document.getElementById('audit-form');
-  var input = document.getElementById('url');
-  var btn = document.getElementById('audit-btn');
-  var status = document.getElementById('status');
-  var result = document.getElementById('result');
-  var last = null;
-
-  function setStatus(el, msg, isError) { el.textContent = msg || ''; el.classList.toggle('error', !!isError); }
-  function li(text) { var e = document.createElement('li'); e.textContent = text; return e; }
-
-  function render(r) {
-    last = r;
-    var host = r.finalUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
-    document.getElementById('score').firstChild.nodeValue = String(r.score);
-    var g = document.getElementById('grade');
-    g.textContent = r.grade.charAt(0).toUpperCase() + r.grade.slice(1);
-    document.getElementById('site-line').textContent = host + (r.platform ? ', built with ' + r.platform : '') + (r.status >= 400 ? '. The page returned an error (HTTP ' + r.status + ').' : '');
-    var fixes = document.getElementById('fixes'); fixes.textContent = '';
-    if (r.fixes.length) r.fixes.forEach(function (f) { fixes.appendChild(li(f)); });
-    else fixes.appendChild(li('Nothing major. This site covers what bookers and search engines look for.'));
-    var working = document.getElementById('working'); working.textContent = '';
-    if (r.working.length) r.working.forEach(function (w) { working.appendChild(li(w)); });
-    else working.appendChild(li('Very little of the checklist was found.'));
-    result.hidden = false;
-    var meter = document.getElementById('meter');
-    meter.style.setProperty('--v', '0');
-    requestAnimationFrame(function () { requestAnimationFrame(function () { meter.style.setProperty('--v', String(r.score / 100)); }); });
-    g.focus({ preventScroll: true });
-    result.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  }
-
-  async function run(url) {
-    if (!url) { setStatus(status, 'Enter your website address.', true); input.focus(); return; }
-    btn.disabled = true; btn.textContent = 'Checking…';
-    setStatus(status, 'Loading ' + url.replace(/^https?:\/\//, '') + ' and running the checks…');
-    try {
-      var res = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ url: url }) });
-      var data = await res.json().catch(function () { return {}; });
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong. Try again in a moment.');
-      setStatus(status, '');
-      render(data);
-      var q = new URL(location.href); q.searchParams.set('url', url); history.replaceState(null, '', q);
-    } catch (e) {
-      result.hidden = true;
-      setStatus(status, e.message, true);
-    } finally {
-      btn.disabled = false; btn.textContent = 'Run the audit';
-    }
-  }
-
-  form.addEventListener('submit', function (e) { e.preventDefault(); run(input.value.trim()); });
-  var pre = new URLSearchParams(location.search).get('url');
-  if (pre) { input.value = pre.slice(0, 500); run(input.value.trim()); }
-
-  // ---------- "send me the audit" → the contact pipeline (freelance lead, with confirmation) ----------
-  var leadForm = document.getElementById('lead-form');
-  var leadBtn = document.getElementById('lead-btn');
-  var leadStatus = document.getElementById('lead-status');
-  leadForm.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    if (!last) return;
-    var name = leadForm.elements.name.value.trim();
-    var email = leadForm.elements.email.value.trim();
-    if (name.length < 2) { setStatus(leadStatus, 'Add your name.', true); leadForm.elements.name.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus(leadStatus, 'Add a valid email so I can reply.', true); leadForm.elements.email.focus(); return; }
-    var note = leadForm.elements.note.value.trim();
-    var message = 'Website audit for ' + last.finalUrl + ': ' + last.score + '/100 (' + last.grade + ')' + (last.platform ? ', built with ' + last.platform : '') + '.\n\n' +
-      'Fix first:\n' + (last.fixes.length ? last.fixes.map(function (f, i) { return (i + 1) + '. ' + f; }).join('\n') : 'Nothing major.') +
-      (note ? '\n\nTheir note:\n' + note : '') + '\n\nSent from robertvanliew.com/music-website-audit';
-    leadBtn.disabled = true; leadBtn.textContent = 'Sending…'; setStatus(leadStatus, '');
-    try {
-      var res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ intent: 'Freelance / contract project', name: name, email: email, message: message, _gotcha: leadForm.elements._gotcha.value, _t: Date.now() - loadedAt }) });
-      var data = await res.json().catch(function () { return {}; });
-      if (!res.ok || !data.ok) throw new Error(data.error || 'Could not send. Try again in a moment.');
-      document.getElementById('lead').hidden = true;
-      var done = document.getElementById('lead-done'); done.hidden = false; done.focus();
-    } catch (err) {
-      setStatus(leadStatus, err.message.charAt(0).toUpperCase() + err.message.slice(1), true);
-      leadBtn.disabled = false; leadBtn.textContent = 'Send me the audit';
-    }
-  });
-})();
-</script>
+<script src="/audit-tool.js" defer></script>
 </body>
 </html>

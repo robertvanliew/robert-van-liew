@@ -1,7 +1,9 @@
-// Vercel serverless function: the free music website audit at robertvanliew.com/music-website-audit.
+// Vercel serverless function: the free website audit at robertvanliew.com/website-audit
+// (and /music-website-audit).
 //
-// Same-origin POST { url } from music-website-audit.html. Runs the same engine as the MCP tool
-// (api/_audit.js) and returns the result as JSON. Nothing is stored.
+// Same-origin POST { url, niche }. Runs the same engine as the MCP tool (api/_audit.js) and returns the
+// free view: score, what works, and the top half of the fixes. The rest is in the paid report (api/report.js).
+// Nothing is stored.
 
 const auditor = require('./_audit.js');
 
@@ -39,8 +41,9 @@ module.exports = async function handler(req, res) {
   if (rateLimited(ip)) return res.status(429).json({ error: 'You have run a lot of audits in the last hour. Try again a little later.' });
 
   try {
-    const r = await auditor.audit(url);
-    return res.status(200).json({ ok: true, ...r });
+    const niche = auditor.nicheOf(typeof b.niche === 'string' ? b.niche : 'other');
+    const r = await auditor.audit(url, niche);
+    return res.status(200).json({ ok: true, ...auditor.freeView(r) });
   } catch (e) {
     const msg = auditor.auditError(e);
     return res.status(422).json({ error: `Could not audit that address: ${msg}` });

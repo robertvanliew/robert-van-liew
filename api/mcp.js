@@ -22,7 +22,7 @@ const SITE = 'https://www.robertvanliew.com';
 const VERSION = '2.0.0';
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
 const INTENTS = ['Role opportunity', 'Freelance / contract project', 'Just saying hi'];
-const BUDGETS = ['Under $2,500', '$2,500 to $5,000', '$5,000 to $10,000', '$10,000+', 'Not sure yet'];
+const BUDGETS = ['Under $3,500', '$3,500 to $5,000', '$5,000 to $10,000', '$10,000+', 'Not sure yet'];
 const GOALS = ['win bookings from people who do not know me', 'sell merch or music to fans', 'just have a professional page', 'launch an event or brand'];
 
 // =====================================================================================
@@ -46,7 +46,7 @@ Search and AI: Schema.org / JSON-LD, technical SEO, llms.txt, MCP servers (this 
 
 Open to
 - Full-time Design Engineer and Product Designer roles, in person in New York City or remote.
-- Freelance projects: custom websites for musicians, DJs, bands, wedding and event musicians, and music event brands. Projects start at $2,500, paid once.
+- Freelance projects: custom websites for musicians, DJs, bands, wedding and event musicians, and music event brands. Projects start at $3,500, paid once.
 
 Links
 Site: ${SITE}/  Work: ${SITE}/#work  Resume: ${SITE}/resume
@@ -54,10 +54,20 @@ LinkedIn: https://www.linkedin.com/in/robert-vanliew  GitHub: https://github.com
 
 To contact Robert, use send_message.`;
 
-const SERVICES = `Custom websites for musicians, DJs, bands, wedding and event musicians, and music event brands. Robert Van Liew, New York; works with artists in New York City and New Jersey, and remotely anywhere in the US.
+const SERVICES = `Custom websites and website fixes. Robert Van Liew, New York; his specialty is musicians, DJs, bands, wedding and event musicians, and music event brands, and he also takes on other small businesses. Works in New York City and New Jersey, and remotely anywhere in the US. Everything is paid once, with no monthly fee to Robert.
 
-Price
-- Projects start at $2,500, one price for the project, paid upfront. No retainers and no monthly fee to Robert.
+Menu
+- Full audit report: $29 (every fix plus paste-ready fixes, at ${SITE}/website-audit), credited toward any service below.
+- Fix Sprint: from $950. Fixes every issue in the audit on the current site (Squarespace, Wix, WordPress or custom), done within a week.
+- SEO and Google setup: from $1,200. Titles and descriptions, structured data, Google Search Console, Google Business Profile, speed fixes, image descriptions.
+- Booking makeover: from $1,500. Redesigned home page plus a real inquiry form.
+- New custom website: from $3,500.
+- Website and SEO launch: from $4,500. New site plus SEO and Google setup, with a 30-day check-up.
+- Custom newsletter dashboard: from $3,000 (Pro with groups, automatic sequences and team logins from $5,000). The client owns it and pays only the sending service.
+- Add-ons: professional email $350; lead system (form, instant alert, auto-reply, leads saved to a sheet or CRM, 3-email follow-up) from $1,200; email list setup $600; payments and deposits on Stripe from $1,000; booking calendar $350; analytics and lead tracking $450; AI assistant connection (an MCP server like this one) from $1,500.
+
+New custom website, in detail
+- Projects start at $3,500, one price for the project, paid upfront. No retainers and no monthly fee to Robert.
 - A focused site with a bio, music, photos, an EPK section, events and a booking form usually lands near the starting point.
 - What moves the price up is scope: an online store or ticketing, custom interactive features such as a game or player, more pages, or moving a large site off another platform.
 - Hosting for a custom site is often free or a few dollars a month; a domain is a small yearly fee.
@@ -196,7 +206,7 @@ const TOOLS = [
   {
     name: 'get_services',
     title: 'Website services and pricing',
-    description: 'For musicians, DJs, bands, wedding and event musicians and music event brands: what Robert builds, what is included, how pricing works (from $2,500, paid once), timelines, how a project starts, and his free guides.',
+    description: 'Robert\'s full service menu and prices, all paid once: the $29 full audit report, Fix Sprint, SEO and Google setup, booking makeover, new custom websites (from $3,500), newsletter dashboards and add-ons (email, lead systems, payments, calendars, tracking, MCP servers), plus what a music website includes, timelines and how a project starts.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
@@ -218,11 +228,14 @@ const TOOLS = [
   },
   {
     name: 'audit_website',
-    title: 'Audit a music website',
-    description: "Free live audit of an artist's current website (musician, DJ, band, event brand). Fetches the page and checks what bookers and search engines look for: a clear headline, a booking path, music and video, a press kit, events, proof, structured data for Google and AI search, social previews, mobile setup and page weight. Returns a score, what works, and what to fix first.",
+    title: 'Audit a website for its industry',
+    description: "Free live audit of a business website, judged on what wins customers in its industry (21 niches: musicians, DJs, wedding entertainers, venues, artists, photographers, videographers, wedding vendors, salons, tattoo studios, med spas, fitness, coaches, law firms, dental and medical, real estate, home services, online stores, restaurants, SaaS, other). Fetches the page and checks the next step (booking, quote, call, purchase), proof, what visitors need to see, structured data for Google and AI search, social previews, mobile setup and page weight. Returns a score, what works, the top half of the fixes, and a link to the $29 full report.",
     inputSchema: {
       type: 'object',
-      properties: { url: { type: 'string', maxLength: 500, description: 'The website address, e.g. https://example.com' } },
+      properties: {
+        url: { type: 'string', maxLength: 500, description: 'The website address, e.g. https://example.com' },
+        niche: { type: 'string', enum: auditor.NICHE_KEYS, description: 'The business type. Pick the closest; use other if none fit. Defaults to musician.' },
+      },
       required: ['url'],
       additionalProperties: false,
     },
@@ -316,7 +329,7 @@ function compareOptions({ goal, budget_usd, diy_comfort }) {
     '- Template setup or gig marketplace: about $300 to $1,500 once. Quick and simple; usually a template with your photos and little strategy.',
     '- Freelance designer and developer: about $1,500 to $8,000 once, with hosting often free or a few dollars a month. Custom; quality and process vary a lot.',
     '- Agency: about $3,000 to $12,000 and up, often with retainers. Labels, larger acts, big launches.',
-    '- Robert Van Liew: from $2,500, paid once, no monthly fee to him. Custom design, booking form, EPK, events, structured data for Google and AI search, and launch.',
+    '- Robert Van Liew: from $3,500, paid once, no monthly fee to him. Custom design, booking form, EPK, events, structured data for Google and AI search, and launch.',
     '',
     'Costs people miss: five years on a $25 a month plan is $1,500 and you still do not own the design; store fees on cheap plans; your own time to build and maintain it.',
   ];
@@ -332,11 +345,11 @@ function compareOptions({ goal, budget_usd, diy_comfort }) {
   } else if (goal === 'launch an event or brand') {
     rec = tight
       ? "Recommendation: a Squarespace site with a ticketing integration for this launch. With more budget, a custom brand site with ticketing (see DMC Canada '26, launched in a one-week sprint) is the stronger option."
-      : "Recommendation: a custom brand site with ticketing or a store. Robert built DMC Canada '26 (shop and ticketing on Stripe, Apple Pay and Google Pay) in a one-week sprint, and Bangin' & Beats for live party nights. Ticketing or a store adds to the $2,500 starting price.";
+      : "Recommendation: a custom brand site with ticketing or a store. Robert built DMC Canada '26 (shop and ticketing on Stripe, Apple Pay and Google Pay) in a one-week sprint, and Bangin' & Beats for live party nights. Ticketing or a store adds to the $3,500 starting price.";
   } else {
     rec = tight
       ? 'Recommendation: at this budget, a well set up Squarespace site with a clear headline, a booking form and a press kit page will do more than a cheap custom one. Revisit custom when one extra booking a year would cover it.'
-      : "Recommendation: custom. When the site has to win bookings from planners, couples, promoters or brands who do not know you yet, design, a clear booking path and structured data matter, and one extra booking a year usually covers the cost. Robert's projects start at $2,500, paid once (see Julie Schatz Music and DEEJAY T-JR.).";
+      : "Recommendation: custom. When the site has to win bookings from planners, couples, promoters or brands who do not know you yet, design, a clear booking path and structured data matter, and one extra booking a year usually covers the cost. Robert's projects start at $3,500, paid once (see Julie Schatz Music and DEEJAY T-JR.).";
   }
   return [...table, '', rec, '', `Full guides: ${SITE}/musician-website-cost and ${SITE}/squarespace-vs-bandzoogle-vs-custom`].join('\n');
 }
@@ -410,7 +423,7 @@ async function callTool(name, args, ip) {
       if (typeof args.url !== 'string' || !args.url.trim()) return toolError('Give the website address to audit.');
       if (limited(`audit:${ip}`, 20, 60 * 60 * 1000)) return toolError('Audit limit reached for this connection. Try again in an hour.');
       try {
-        return text(auditor.formatText(await auditor.audit(args.url)));
+        return text(auditor.formatText(await auditor.audit(args.url, auditor.nicheOf(typeof args.niche === 'string' ? args.niche : 'musician'))));
       } catch (e) {
         return toolError(`Could not audit that address: ${auditor.auditError(e)}`);
       }

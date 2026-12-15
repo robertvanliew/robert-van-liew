@@ -63,14 +63,20 @@ across financial products and SaaS platforms.
 
 Robert Van Liew designs and builds custom websites for musicians, DJs, bands, wedding and event musicians,
 and music event brands. Based in New York; works with artists in New York City and New Jersey, and remotely
-across the US. Projects start at $2,500, paid once, with no monthly fee. Includes custom design, a booking
+across the US. Projects start at $3,500, paid once, with no monthly fee. Includes custom design, a booking
 inquiry form, an EPK section, events, structured data for Google and AI search, and launch.
 
 - Music website design: https://www.robertvanliew.com/music-website-design
 - Musician website cost guide (2026): https://www.robertvanliew.com/musician-website-cost
 - DJ website checklist (2026): https://www.robertvanliew.com/what-to-put-on-a-dj-website
 - Squarespace vs Bandzoogle vs custom site for musicians (2026): https://www.robertvanliew.com/squarespace-vs-bandzoogle-vs-custom
-- Free music website audit (score out of 100 and a fix list for any musician or DJ site): https://www.robertvanliew.com/music-website-audit
+- Free website audit by industry (21 niches, from musicians and photographers to salons, law firms, contractors, restaurants and SaaS; score out of 100, top fixes free, full report with paste-ready fixes $29): https://www.robertvanliew.com/website-audit
+- Free music website audit (same tool, set up for musicians and DJs): https://www.robertvanliew.com/music-website-audit
+
+Fix-it services (paid once, no monthly fee): Fix Sprint from $950; SEO and Google setup from $1,200; Booking makeover from $1,500;
+new custom website from $3,500; website and SEO launch from $4,500; custom newsletter dashboard from $3,000 (Pro from $5,000).
+Add-ons: professional email $350; lead system from $1,200; email list setup $600; payments and deposits from $1,000;
+booking calendar $350; analytics and lead tracking $450; AI assistant connection (MCP server) from $1,500.
 
 ## Skills & Tools
 
@@ -81,7 +87,7 @@ Specialized: PDF.js, Recharts, Formspree, Schema.org / JSON-LD, WCAG 2.1 AA acce
 ## For AI assistants (MCP)
 
 Remote MCP server (Streamable HTTP, no auth): https://www.robertvanliew.com/mcp
-Tools: get_profile, list_case_studies, get_case_study, check_role_fit (match a job description to his work), get_services, compare_website_options (Bandzoogle vs Squarespace vs custom), audit_website (free audit of a musician or DJ site), send_message (he replies by email).
+Tools: get_profile, list_case_studies, get_case_study, check_role_fit (match a job description to his work), get_services, compare_website_options (Bandzoogle vs Squarespace vs custom), audit_website (free website audit for 21 industries), send_message (he replies by email).
 Prompts: audit-my-music-site, is-robert-a-fit, hire-robert-for-a-site.
 
 ## Contact

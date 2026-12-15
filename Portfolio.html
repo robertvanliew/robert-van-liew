@@ -1724,6 +1724,24 @@
       .ls-candle__msg { transition-duration: .4s; }
       .ls-candle.is-smoking .ls-candle__smoke span { animation: none; }
     }
+    /* Link to the free website audit, styled as a tab in the strip */
+    .tablink {
+      all: unset; box-sizing: border-box; flex-shrink: 0; align-self: flex-end;
+      height: 38px; padding: 0 18px; margin-left: 18px;
+      display: flex; align-items: center; gap: 8px; cursor: pointer; white-space: nowrap;
+      font-family: "Quicksand", sans-serif; font-size: 12px; font-weight: 600; color: var(--ink);
+      background: var(--tab-inactive); border-top-left-radius: 10px; border-top-right-radius: 10px;
+      transition: background-color .15s ease;
+    }
+    .tablink:hover { background: var(--tab-hover); }
+    .tablink:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .tablink .fav { width: 14px; height: 14px; flex: 0 0 14px; border-radius: 3px; background: var(--accent); position: relative; }
+    .tablink .fav::after { content: ""; position: absolute; inset: 3px; background: rgba(255, 255, 255, 0.6); border-radius: 1px; }
+    @media (max-width: 820px) {
+      .tablink { height: 34px; padding: 0 12px; margin-left: 8px; font-size: 11px; }
+      .tablink .long { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .tablink { transition: none; } }
   </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1761,6 +1779,10 @@
         </button>
 
       </div>
+      <a class="tablink" href="/website-audit" title="Free website audit: score your site in 10 seconds">
+        <span class="fav" aria-hidden="true"></span>
+        <span class="label"><span class="long">Free Website </span>Audit</span>
+      </a>
       <div class="new-tab" id="btn-new-tab" title="New Tab" aria-label="Open new tab">+</div>
     </div>
 
@@ -1815,7 +1837,7 @@
             <div class="k">Strengths</div>Fintech SaaS · Ecosystem Patterns · Systems Thinking
           </div>
           <div>
-            <div class="k">Services</div><a href="/music-website-design" style="color:var(--accent);text-decoration:none;">Music website design</a> for musicians, DJs &amp; events · from $2,500 · <a href="/musician-website-cost" style="color:var(--accent);text-decoration:none;">Cost guide</a>
+            <div class="k">Services</div><a href="/music-website-design" style="color:var(--accent);text-decoration:none;">Music website design</a> for musicians, DJs &amp; events · from $3,500 · <a href="/musician-website-cost" style="color:var(--accent);text-decoration:none;">Cost guide</a>
           </div>
           <div>
             <div class="k">Recognition</div>AWS re:Invent All Builders Welcome Grant (selected 2026, attending 2027)
