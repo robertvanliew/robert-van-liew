@@ -26,7 +26,7 @@
     $('score').firstChild.nodeValue = String(r.score);
     var g = $('grade');
     g.textContent = cap(r.grade);
-    $('site-line').textContent = host + ' · judged as ' + r.nicheLabel.toLowerCase() + (r.platform ? ', built with ' + r.platform : '') + (r.status >= 400 ? '. The page returned an error (HTTP ' + r.status + ').' : '');
+    $('site-line').textContent = host + ' · judged as ' + (/^[A-Z][A-Z]/.test(r.nicheLabel) ? r.nicheLabel : r.nicheLabel.charAt(0).toLowerCase() + r.nicheLabel.slice(1)) + (r.platform ? ', built with ' + r.platform : '') + (r.status >= 400 ? '. The page returned an error (HTTP ' + r.status + ').' : '');
 
     var fixes = $('fixes'); fixes.textContent = '';
     if (!r.fixes.length) fixes.appendChild(el('li', '', 'Nothing major. This site covers what ' + r.goal + ' needs.'));
@@ -50,7 +50,7 @@
     var unlock = $('unlock');
     if (!paid && r.totalFixes > 0) {
       $('unlock-title').textContent = locked.length
-        ? 'Unlock the other ' + locked.length + ' fix' + (locked.length === 1 ? '' : 'es') + ', plus paste-ready fixes'
+        ? 'Unlock ' + locked.length + ' more fix' + (locked.length === 1 ? '' : 'es') + ', plus paste-ready fixes'
         : 'Get paste-ready fixes for ' + host;
       unlock.hidden = false;
     } else unlock.hidden = true;
