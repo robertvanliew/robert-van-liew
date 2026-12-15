@@ -7,6 +7,7 @@
     { "source": "/case-study-take-me-back-bingo.html", "destination": "/bangin-and-beats-case-study", "permanent": true }
   ],
   "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" },
     { "source": "/", "destination": "/Portfolio.html" },
     { "source": "/about", "destination": "/Portfolio.html" },
     { "source": "/work", "destination": "/Portfolio.html" },

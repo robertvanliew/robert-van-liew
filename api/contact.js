@@ -78,17 +78,22 @@ const button = (href, label) => `<a href="${href}" style="display:inline-block;b
 function notificationHtml(d) {
   const first = esc(safeFirst(d.name) || 'them');
   const isFreelance = d.intent === FREELANCE;
+  const viaAI = d.via === 'mcp';
+  // Optional extra rows (label, plain value) from the MCP server: company, budget, timeline, website.
+  const extra = (Array.isArray(d.extra) ? d.extra : [])
+    .filter((r) => r && r[1]).map((r) => row(esc(r[0]), esc(r[1]))).join('');
   const inner = `
   <p style="margin:0 0 4px;font-family:${SANS};font-size:13px;color:${isFreelance ? C.accent : C.mute};font-weight:600;">${isFreelance ? 'New freelance lead' : 'New message'}</p>
   <h1 style="margin:0 0 6px;font-family:${SERIF};font-size:26px;line-height:1.2;font-weight:400;color:${C.ink};">${esc(d.intent)}</h1>
-  <p style="margin:0 0 16px;font-family:${SANS};font-size:14px;color:${C.soft};">${esc(d.name)} wrote through robertvanliew.com</p>
+  <p style="margin:0 0 16px;font-family:${SANS};font-size:14px;color:${C.soft};">${esc(d.name)} ${viaAI ? 'wrote through an AI assistant connected to robertvanliew.com/mcp' : 'wrote through robertvanliew.com'}</p>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
     ${row('Name', `<strong>${esc(d.name)}</strong>`)}
     ${row('Email', `<a href="mailto:${esc(d.email)}" style="color:${C.accent};text-decoration:none;">${esc(d.email)}</a>`)}
+    ${extra}
     ${row('Message', esc(d.message).replace(/\n/g, '<br>'))}
   </table>
   <div style="margin-top:22px;">${button(`mailto:${esc(d.email)}?subject=${encodeURIComponent('Re: your message')}`, `Reply to ${first}`)}</div>
-  <p style="margin:16px 0 0;font-family:${SANS};font-size:12px;line-height:1.5;color:${C.mute};">${isFreelance ? `${first} was sent a confirmation from design@robertvanliew.com. ` : ''}Hitting reply on this email goes straight to ${first}.</p>`;
+  <p style="margin:16px 0 0;font-family:${SANS};font-size:12px;line-height:1.5;color:${C.mute};">${isFreelance && !viaAI ? `${first} was sent a confirmation from design@robertvanliew.com. ` : ''}${viaAI ? 'No confirmation was sent to them. ' : ''}Hitting reply on this email goes straight to ${first}.</p>`;
   return shell(`${d.intent} · ${d.name}`, card(inner));
 }
 
@@ -114,6 +119,9 @@ function plainText(d, forLead) {
   }
   return [`${d.intent}`, '', `Name: ${d.name}`, `Email: ${d.email}`, '', d.message].join('\n');
 }
+
+function mailFrom() { return process.env.CONTACT_FROM || 'Robert Van Liew <design@robertvanliew.com>'; }
+function inboxList() { return (process.env.CONTACT_TO || 'robvanliew@gmail.com').split(',').map((s) => s.trim()).filter(Boolean); }
 
 async function resendSend(apiKey, payload) {
   const r = await fetch('https://api.resend.com/emails', {
@@ -182,8 +190,8 @@ module.exports = async function handler(req, res) {
   if (spam) { console.warn('contact: dropped as spam', spam); return res.status(200).json({ ok: true }); }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.CONTACT_FROM || 'Robert Van Liew <design@robertvanliew.com>';
-  const to = (process.env.CONTACT_TO || 'robvanliew@gmail.com').split(',').map((s) => s.trim()).filter(Boolean);
+  const from = mailFrom();
+  const to = inboxList();
   const replyTo = process.env.CONTACT_REPLY_TO || 'design@robertvanliew.com';
 
   let notified = false;
@@ -225,3 +233,5 @@ module.exports = async function handler(req, res) {
 // Exposed for the local preview and tests.
 module.exports.notificationHtml = notificationHtml;
 module.exports.confirmationHtml = confirmationHtml;
+module.exports.mailFrom = mailFrom;
+module.exports.inboxList = inboxList;

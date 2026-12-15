@@ -77,6 +77,12 @@ Design: Figma, design systems, motion design, semantic color token systems.
 Front-end: Semantic HTML, modern CSS (Grid, Flexbox, custom properties, container queries, :focus-visible, prefers-reduced-motion), React, Next.js, TypeScript, Tailwind CSS, Vite.
 Specialized: PDF.js, Recharts, Formspree, Schema.org / JSON-LD, WCAG 2.1 AA accessibility, Claude and Gemini for design critique, code review, and prototyping.
 
+## For AI assistants (MCP)
+
+Remote MCP server (Streamable HTTP, no auth): https://www.robertvanliew.com/mcp
+Tools: get_profile, list_case_studies, get_case_study, check_role_fit (match a job description to his work), get_services, compare_website_options (Bandzoogle vs Squarespace vs custom), audit_website (free audit of a musician or DJ site), send_message (he replies by email).
+Prompts: audit-my-music-site, is-robert-a-fit, hire-robert-for-a-site.
+
 ## Contact
 
 - Website: https://www.robertvanliew.com/
