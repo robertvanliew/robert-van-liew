@@ -40,10 +40,11 @@ ${line ? `<p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:${C.sof
   return { html, text };
 }
 
-// Best effort: a failed email never blocks the report.
+// Best effort: a failed email never blocks the report. Returns what happened, shown only on sandbox (cs_test_) reports.
 async function sendEmails(id, session, r) {
-  if (!process.env.RESEND_API_KEY) return;
-  if (session.metadata && session.metadata.emailed === '1') return;
+  const st = { buyer: 'not sent', notice: 'not sent', marked: 'no' };
+  if (!process.env.RESEND_API_KEY) { st.buyer = st.notice = 'skipped: RESEND_API_KEY is not set'; return st; }
+  if (session.metadata && session.metadata.emailed === '1') { st.buyer = st.notice = 'skipped: already emailed'; return st; }
   const buyer = session.customer_details && session.customer_details.email;
   const url = session.metadata.url;
   let host = url; try { host = new URL(url).hostname; } catch (e) {}
@@ -52,12 +53,13 @@ async function sendEmails(id, session, r) {
   const inbox = (process.env.CONTACT_TO || 'robvanliew@gmail.com').split(',').map((s) => s.trim()).filter(Boolean);
   const test = id.startsWith('cs_test_') ? '[test] ' : '';
   let sent = false;
+  if (!buyer) st.buyer = 'skipped: no buyer email on the session';
   if (buyer) {
     try {
       const m = buyerEmail(link, host, r);
       await resendSend({ from, to: [buyer], reply_to: 'design@robertvanliew.com', subject: `${test}Your website audit report for ${host}`, html: m.html, text: m.text });
-      sent = true;
-    } catch (e) { console.error('report: buyer email failed', e.message); }
+      sent = true; st.buyer = 'sent';
+    } catch (e) { st.buyer = 'failed: ' + e.message; console.error('report: buyer email failed', e.message); }
   }
   try {
     const amount = typeof session.amount_total === 'number' ? `$${(session.amount_total / 100).toFixed(2)}` : '$29';
@@ -68,12 +70,13 @@ async function sendEmails(id, session, r) {
         r ? `Score: ${r.score}/100, ${r.fixes.length} fixes` : 'The audit could not load the site when the report opened.', `Report: ${link}`, '',
         buyer ? 'Reply to this email to reach the buyer.' : ''].join('\n'),
     });
-    sent = true;
-  } catch (e) { console.error('report: sale notice failed', e.message); }
+    sent = true; st.notice = 'sent';
+  } catch (e) { st.notice = 'failed: ' + e.message; console.error('report: sale notice failed', e.message); }
   if (sent) {
-    try { await stripe('POST', `/checkout/sessions/${id}`, { metadata: { emailed: '1' } }); }
-    catch (e) { console.error('report: could not mark emailed', e.message); }
+    try { await stripe('POST', `/checkout/sessions/${id}`, { metadata: { emailed: '1' } }); st.marked = 'yes'; }
+    catch (e) { st.marked = 'failed: ' + e.message; console.error('report: could not mark emailed', e.message); }
   }
+  return st;
 }
 
 const cache = new Map(); // session id -> { at, body }, per instance, 1 hour
@@ -115,8 +118,8 @@ module.exports = async function handler(req, res) {
 
   try {
     const r = await auditor.audit(url, niche);
-    await sendEmails(id, session, r);
-    const body = { ok: true, paid: true, ...r, email: (session.customer_details && session.customer_details.email) || null };
+    const mail = await sendEmails(id, session, r);
+    const body = { ok: true, paid: true, ...r, email: (session.customer_details && session.customer_details.email) || null, ...(id.startsWith('cs_test_') ? { mail } : {}) };
     if (cache.size > 500) cache.clear();
     cache.set(id, { at: Date.now(), body });
     return res.status(200).json(body);
