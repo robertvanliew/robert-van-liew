@@ -1791,12 +1791,9 @@
       <section class="panel active" id="about" role="tabpanel" aria-labelledby="tab-about" tabindex="0">
         <h1 class="title">A designer who makes complex systems <em>feel</em> obvious.</h1>
         <p class="lede">
-          I'm <em>Robert Van Liew</em>, a designer who builds. I design interfaces, then write the code, motion, and semantic architecture that make them feel right in the browser.
-          I specialize in end-to-end experiences for financial products and SaaS platforms,
-          using motion and transitions to make complex workflows feel cohesive.
-          I take designs from low-fidelity flows all the way to production
-          deployment, with a focus on interaction craft and accessibility.
-          My work is grounded in building tools across finance and consumer experiences that reduce friction and increase confidence in how people think, decide, and feel when using products.
+          I'm <em>Robert Van Liew</em>, a Design Engineer and Product Designer in New York.
+          I design interfaces and build them in production code, with the motion, accessibility and structure that make them feel right.
+          My work spans fintech, SaaS and music, from the Smart Deductions tax tool to sites for artists, galleries and live events.
         </p>
         <div class="meta-grid">
           <div>
@@ -1847,7 +1844,7 @@
             <!-- mockup: exactly 2 children in the grid -->
             <div class="mockup"
               style="cursor:pointer;background:transparent !important;border:none !important;box-shadow:none !important;padding:0 !important;overflow:visible !important;min-height:unset !important;width:100%;"
-              onclick="window.location='/smart-deductions-case-study'">
+              data-viewer="smart-deductions" role="button" tabindex="0" aria-label="Open Smart Deductions in the project viewer">
               <!-- unified browser window -->
               <div style="border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.45);display:flex;flex-direction:column;">
                 <!-- chrome bar -->
@@ -1995,13 +1992,9 @@
 
           <!-- MiniMo Activities -->
           <div class="project-card flip">
-            <div class="mockup"
-              style="cursor:pointer;background:#fdf4e9;border:1px solid rgba(31,111,106,0.3);padding:0;overflow:hidden;line-height:0;"
-              onclick="window.location='/minimo-activities-case-study'">
-              <img src="images/mm-home.webp" alt="MiniMo Activities home page with the headline Small moments. Real connection. beside the watercolor logo" width="2160" height="1350" loading="lazy" decoding="async"
-                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
+            <button type="button" class="mockup shot-stage" data-viewer="minimo-activities" aria-label="Open MiniMo Activities in the project viewer">
+              <img src="images/work-minimo-activities.webp" alt="MiniMo Activities home page: the headline Small moments. Real connection. beside the watercolor logo" width="2160" height="1350" loading="lazy" decoding="async">
+            </button>
             <div class="info">
               <h2>MiniMo <em>Activities</em></h2>
               <div class="tags">Redesign &nbsp;·&nbsp; Next.js &nbsp;·&nbsp; WordPress migration &nbsp;·&nbsp; Interaction design</div>
@@ -2023,13 +2016,9 @@
 
           <!-- Holland Tunnel Gallery -->
           <div class="project-card">
-            <div class="mockup"
-              style="cursor:pointer;background:#faf8f6;border:1px solid rgba(231,93,24,0.35);padding:0;overflow:hidden;line-height:0;"
-              onclick="window.location='/holland-tunnel-gallery-case-study'">
-              <img src="images/htg-redesign-home.webp" alt="Holland Tunnel Gallery home page with the show title Unframed in large black type beside a wall of landscape paintings" width="2160" height="1350" loading="lazy" decoding="async"
-                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
+            <button type="button" class="mockup shot-stage" data-viewer="holland-tunnel-gallery" aria-label="Open Holland Tunnel Gallery in the project viewer">
+              <img src="images/work-holland-tunnel-gallery.webp" alt="Holland Tunnel Gallery home page with the current show, 3 of a Kind, beside a landscape painting" width="2160" height="1350" loading="lazy" decoding="async">
+            </button>
             <div class="info">
               <h2>Holland Tunnel <em>Gallery</em></h2>
               <div class="tags">Gallery website &nbsp;·&nbsp; Artist archive &nbsp;·&nbsp; Data visualization &nbsp;·&nbsp; Redesign</div>
@@ -2051,13 +2040,9 @@
 
           <!-- 02 Jersey Club Radio -->
           <div class="project-card flip">
-            <div class="mockup"
-              style="cursor:pointer;background:transparent;border:none;box-shadow:none;display:flex;align-items:center;justify-content:center;"
-              onclick="window.location='/jersey-club-radio-case-study'">
-              <img src="Jersey Club Wireframe/jc-club-logo-gradient.webp" alt="Jersey Club Radio logo" loading="lazy" decoding="async"
-                style="width:80%;max-width:320px;height:auto;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
+            <button type="button" class="mockup shot-stage" data-viewer="jersey-club-radio" aria-label="Open Jersey Club Radio in the project viewer">
+              <img src="images/work-jersey-club-radio.webp" alt="Jersey Club Radio web player with the live stream, playlist and top-listener charts" width="2160" height="1350" loading="lazy" decoding="async">
+            </button>
             <div class="info">
               <h2>Jersey Club <em>Radio</em></h2>
               <div class="tags">UX/UI design &nbsp;·&nbsp; Wireframing &nbsp;·&nbsp; Audio streaming &nbsp;·&nbsp; React
@@ -2188,13 +2173,9 @@
 
           <!-- 05 Bangin' & Beats (formerly Take Me Back Bingo) -->
           <div class="project-card flip">
-            <div class="mockup"
-              style="cursor:pointer;background:#0A0A0A;border:1px solid rgba(212,175,55,0.28);display:flex;align-items:center;justify-content:center;padding:48px 36px;"
-              onclick="window.location='/bangin-and-beats-case-study'">
-              <img src="images/bb-logo.webp" alt="Bangin' and Beats logo: white balloon letters wrapped in a braided gold rope" width="480" height="320" loading="lazy" decoding="async"
-                style="width:80%;max-width:340px;height:auto;object-fit:contain;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
+            <button type="button" class="mockup shot-stage" data-viewer="bangin-and-beats" aria-label="Open Bangin' &amp; Beats in the project viewer">
+              <img src="images/work-bangin-and-beats.webp" alt="Bangin' and Beats home page: the balloon-letter logo over a crowd at a live party night" width="2160" height="1350" loading="lazy" decoding="async">
+            </button>
             <div class="info">
               <h2>Bangin' &amp; <em>Beats</em></h2>
               <div class="tags">Rebrand &amp; migration &nbsp;·&nbsp; In-browser game &nbsp;·&nbsp; Event &amp; FAQ schema &nbsp;·&nbsp; Share &amp; inquiry systems</div>
@@ -2217,13 +2198,9 @@
 
           <!-- Soul Shades -->
           <div class="project-card">
-            <div class="mockup"
-              style="cursor:pointer;background:#0a0805;border:1px solid rgba(198,160,122,0.35);padding:0;overflow:hidden;line-height:0;"
-              onclick="window.location='/soul-shades-case-study'">
-              <img src="images/ss-home.webp" alt="Soul Shades home page with the wordmark in large raised letters and buttons to book the duo and hear the single Get Up" width="2160" height="1350" loading="lazy" decoding="async"
-                style="width:100%;height:auto;display:block;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.02)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
+            <button type="button" class="mockup shot-stage" data-viewer="soul-shades" aria-label="Open Soul Shades in the project viewer">
+              <img src="images/work-soul-shades.webp" alt="Soul Shades home page with the wordmark in large raised letters beside the duo" width="2160" height="1350" loading="lazy" decoding="async">
+            </button>
             <div class="info">
               <h2>Soul <em>Shades</em></h2>
               <div class="tags">Booking site &nbsp;·&nbsp; Music store &nbsp;·&nbsp; React &nbsp;·&nbsp; Schema &amp; AI search</div>
@@ -2246,13 +2223,9 @@
 
           <!-- DEEJAY T-JR. -->
           <div class="project-card flip">
-            <div class="mockup"
-              style="cursor:pointer;background:#0e0d0c;border:1px solid rgba(213,201,177,0.35);display:flex;align-items:center;justify-content:center;padding:48px 36px;"
-              onclick="window.location='/deejay-tjr-case-study'">
-              <img src="images/tjr-seal.webp" alt="DEEJAY T-JR. seal logo: her signature in a sand-colored circle" width="512" height="512" loading="lazy" decoding="async"
-                style="width:60%;max-width:260px;height:auto;object-fit:contain;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
+            <button type="button" class="mockup shot-stage" data-viewer="deejay-tjr" aria-label="Open DEEJAY T-JR. in the project viewer">
+              <img src="images/work-deejay-tjr.webp" alt="DEEJAY T-JR. home page: Three-time DMC champion turntablist. Available for your event." width="2160" height="1350" loading="lazy" decoding="async">
+            </button>
             <div class="info">
               <h2>DEEJAY <em>T-JR.</em></h2>
               <div class="tags">Booking site &nbsp;·&nbsp; Positioning &nbsp;·&nbsp; Performance &nbsp;·&nbsp; Schema &amp; AI search</div>
@@ -2275,13 +2248,9 @@
 
           <!-- 06 The Jersey City Sound -->
           <div class="project-card">
-            <div class="mockup"
-              style="cursor:pointer;background:#0E0E10;border:1px solid rgba(201,162,39,0.22);display:flex;align-items:center;justify-content:center;padding:48px 36px;"
-              onclick="window.location='/jersey-city-sound-case-study'">
-              <img src="images/jcs-logo.webp" alt="The Jersey City Sound wordmark" loading="lazy" decoding="async"
-                style="width:80%;max-width:340px;height:auto;object-fit:contain;transition:transform .3s ease;"
-                onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-            </div>
+            <button type="button" class="mockup shot-stage" data-viewer="jersey-city-sound" aria-label="Open The Jersey City Sound in the project viewer">
+              <img src="images/work-jersey-city-sound.webp" alt="The Jersey City Sound home page: The encyclopedia of Jersey City music, with the archive search" width="2160" height="1350" loading="lazy" decoding="async">
+            </button>
             <div class="info">
               <h2>The Jersey City <em>Sound</em></h2>
               <div class="tags">Information architecture &nbsp;·&nbsp; Static generation &nbsp;·&nbsp; Schema &amp; AEO
@@ -2309,17 +2278,9 @@
 
           <!-- 03 Julie Schatz Music -->
           <div class="project-card flip">
-            <div class="mockup"
-              style="cursor:pointer;background:#0f0a1a;border:1px solid rgba(168,85,247,0.18);"
-              onclick="window.location='/julie-schatz-case-study'">
-              <div style="padding:48px 36px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;font-family:'Fraunces',Georgia,serif;color:#f4efe6;">
-                <div style="font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.32em;text-transform:uppercase;color:rgba(244,239,230,0.55);">Brooklyn &middot; Violinist &middot; Producer</div>
-                <div style="font-family:'Fraunces',serif;font-style:italic;font-size:54px;font-weight:500;line-height:0.95;letter-spacing:-0.015em;color:#fff;">Julie<br>Schatz</div>
-                <div style="width:48px;height:1px;background:rgba(168,85,247,0.55);"></div>
-                <div style="font-style:italic;font-size:15px;line-height:1.4;color:rgba(244,239,230,0.78);max-width:240px;">Weddings &middot; Private Events &middot; Corporate Galas</div>
-                <div style="margin-top:8px;display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:0.24em;text-transform:uppercase;color:rgba(168,85,247,0.85);">View Case Study &rarr;</div>
-              </div>
-            </div>
+            <button type="button" class="mockup shot-stage" data-viewer="julie-schatz" aria-label="Open Julie Schatz Music in the project viewer">
+              <img src="images/work-julie-schatz.webp" alt="Julie Schatz Music home page with her name in large type beside photos of live performances" width="2160" height="1350" loading="lazy" decoding="async">
+            </button>
             <div class="info">
               <h2>Julie Schatz <em>Music</em></h2>
               <div class="tags">Editorial design &nbsp;·&nbsp; SEO &amp; schema &nbsp;·&nbsp; Booking flow &nbsp;·&nbsp;
@@ -2339,7 +2300,7 @@
           <div class="project-card">
             <div class="mockup"
               style="background:none;border:none;box-shadow:none;cursor:pointer;padding:0;overflow:visible;display:block;"
-              data-goto="dmc-dj-canada-case-study">
+              data-viewer="dmc-dj-canada" role="button" tabindex="0" aria-label="Open DMC Canada &#39;26 in the project viewer">
 
               <!-- mockup image -->
               <div style="line-height:0;">
@@ -3290,6 +3251,282 @@
   <div id="taxTooltip"
     style="display:none;position:fixed;background:#1e2030;border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:11px;color:#fff;pointer-events:none;white-space:nowrap;z-index:9999;">
   </div>
+
+<!-- ── PROJECT VIEWER: museum-style object view, opened from the work cards ── -->
+<style>
+  .pv {
+    --pv-label: #ffffff;
+    --pv-stage: #eceeec;
+    --pv-scrim: rgba(18, 20, 19, 0.88);
+    --pv-serif: "Fraunces", Georgia, serif;
+    --pv-sans: "Quicksand", system-ui, sans-serif;
+    --pv-mono: "JetBrains Mono", monospace;
+    width: 100vw; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 16px 16px 0; border: 0; background: transparent;
+    display: none; grid-template-rows: minmax(0, 1fr) auto; gap: 0;
+    color: var(--ink);
+  }
+  .pv[open] { display: grid; animation: pv-in .2s ease-out both; }
+  .pv::backdrop { background: var(--pv-scrim); }
+  @keyframes pv-in { from { opacity: 0; } to { opacity: 1; } }
+
+  .pv-frame { position: relative; display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 1fr); min-height: 0; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4); }
+  .pv-label { background: var(--pv-label); padding: 40px; overflow-y: auto; display: flex; flex-direction: column; justify-content: center; }
+  .pv-title { font-family: var(--pv-serif); font-weight: 500; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 14px; overflow-wrap: break-word; min-width: 0; }
+  .pv-title:focus { outline: none; }
+  .pv-meta { font-family: var(--pv-sans); font-size: 15px; line-height: 1.7; color: var(--ink-soft); margin: 0; }
+  .pv-badge { margin: 22px 0 24px; border: 1px solid var(--accent); border-radius: 4px; padding: 10px 12px; background: color-mix(in srgb, var(--accent) 5%, var(--pv-label)); }
+  .pv-badge strong { display: block; font-family: var(--pv-mono); font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); margin-bottom: 3px; }
+  .pv-badge span { font-family: var(--pv-sans); font-size: 13.5px; color: var(--ink-soft); }
+  .pv-badge a { color: inherit; text-underline-offset: 2px; }
+  .pv-badge.is-offline { border-color: var(--edge); background: var(--content-2); }
+  .pv-badge.is-offline strong, .pv-badge.is-offline span { color: var(--ink-soft); }
+  .pv-desc { font-family: var(--pv-sans); font-size: 15.5px; line-height: 1.65; color: var(--ink-soft); margin: 0 0 22px; text-wrap: pretty; }
+  .pv-credits { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; margin: 0 0 28px; font-family: var(--pv-sans); font-size: 14.5px; line-height: 1.5; }
+  .pv-credits dt { font-weight: 600; color: var(--ink); }
+  .pv-credits dd { margin: 0; color: var(--ink-soft); }
+  .pv-links { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; }
+  .pv-links a { font-family: var(--pv-sans); font-weight: 600; font-size: 15px; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border-bottom: 1px solid transparent; transition: border-color .15s, color .15s; }
+  .pv-links a:hover { border-bottom-color: currentColor; }
+  .pv-links a.pv-secondary { color: var(--ink-soft); font-weight: 500; }
+
+  .pv-stage { position: relative; background: var(--pv-stage); display: grid; place-items: center; min-height: 0; padding: 48px 72px; }
+  .pv-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 4px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16); transition: opacity .2s ease; background: var(--pv-label); }
+  .pv-img.is-plain { box-shadow: none; background: transparent; border-radius: 0; mix-blend-mode: multiply; }
+  .pv-img.is-loading { opacity: 0; }
+  .pv-count { position: absolute; left: 20px; bottom: 16px; font-family: var(--pv-mono); font-size: 12px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .pv-nav, .pv-close { position: absolute; display: grid; place-items: center; border: 0; cursor: pointer; transition: background-color .15s, transform .1s; }
+  .pv-nav { top: 50%; width: 44px; height: 44px; margin-top: -22px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--ink); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
+  .pv-nav:hover { background: #fff; }
+  .pv-nav:active, .pv-close:active { transform: scale(0.96); }
+  .pv-prev { left: 16px; }
+  .pv-next { right: 16px; }
+  .pv-close { top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--ink); z-index: 2; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); }
+  .pv-close:hover { background: #fff; }
+  .pv svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+  .pv-thumbs { display: flex; gap: 8px; justify-content: center; padding: 14px 4px 16px; overflow-x: auto; scrollbar-width: none; }
+  .pv-thumbs::-webkit-scrollbar { display: none; }
+  .pv-thumb { flex: 0 0 auto; width: 84px; height: 56px; padding: 0; border: 2px solid transparent; border-radius: 3px; background: #2a2d2b; cursor: pointer; opacity: 0.55; overflow: hidden; transition: opacity .15s, border-color .15s; }
+  .pv-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .pv-thumb:hover { opacity: 0.9; }
+  .pv-thumb[aria-current="true"] { opacity: 1; border-color: #fff; }
+
+  .pv [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .pv a:focus-visible, .pv button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .pv-thumb:focus-visible { outline-color: #fff; }
+
+  /* Card stages: every project image on the same neutral stage */
+  .project-card .shot-stage { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; padding: 28px; border-radius: 12px; border: 1px solid var(--edge-soft); background: var(--content-2); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1); cursor: zoom-in; transition: transform .25s ease, box-shadow .25s ease; }
+  .project-card .shot-stage img { width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: 4px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16); display: block; }
+  .project-card .shot-stage:hover { transform: translateY(-4px); box-shadow: 0 20px 56px rgba(0, 0, 0, 0.16); }
+  .project-card .shot-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  [data-viewer][role="button"] { cursor: zoom-in; }
+
+  @media (max-width: 820px) {
+    .pv { padding: 0; }
+    .pv-frame { grid-template-columns: minmax(0, 1fr); grid-template-rows: 44vh minmax(0, 1fr); border-radius: 0; }
+    .pv-stage { order: -1; padding: 56px 20px 28px; }
+    .pv-label { padding: 24px 20px 28px; justify-content: flex-start; }
+    .pv-nav { width: 38px; height: 38px; margin-top: -19px; }
+    .pv-prev { left: 8px; } .pv-next { right: 8px; }
+    .pv-thumbs { justify-content: flex-start; padding: 10px 12px 12px; background: #141615; }
+    .pv-thumb { width: 64px; height: 44px; }
+    .project-card .shot-stage { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pv[open] { animation: none; }
+    .pv-img, .project-card .shot-stage { transition: none; }
+  }
+</style>
+
+<dialog class="pv" id="pv" aria-labelledby="pv-title">
+  <div class="pv-frame">
+    <button type="button" class="pv-close" data-pv="close" aria-label="Close project viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="pv-label">
+      <h2 class="pv-title" id="pv-title" tabindex="-1"></h2>
+      <p class="pv-meta" id="pv-role"></p>
+      <p class="pv-meta" id="pv-time"></p>
+      <div class="pv-badge" id="pv-badge"><strong id="pv-status"></strong><span id="pv-status-note"></span></div>
+      <p class="pv-desc" id="pv-desc"></p>
+      <dl class="pv-credits" id="pv-credits"></dl>
+      <div class="pv-links">
+        <a id="pv-case" href="#">View full case study <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        <a id="pv-site" class="pv-secondary" href="#" target="_blank" rel="noopener">Visit the live site <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+    <div class="pv-stage">
+      <img class="pv-img" id="pv-img" alt="" width="2160" height="1350" decoding="async">
+      <button type="button" class="pv-nav pv-prev" data-pv="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="pv-nav pv-next" data-pv="next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <p class="pv-count" id="pv-count" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="pv-thumbs" id="pv-thumbs" role="group" aria-label="All projects"></div>
+</dialog>
+
+<script>
+(function () {
+  // Order matches the work cards. Facts come from each case study page.
+  var PROJECTS = [
+    { slug: 'smart-deductions', title: 'Smart Deductions', role: 'Founding Product Designer & Engineer', time: 'December 2025 to April 2026',
+      status: 'live', site: 'smartdeductions.app', img: 'images/work-smart-deductions.webp',
+      alt: 'Smart Deductions dashboard with deduction totals, an expenses-by-category ring chart and a top-categories bar chart',
+      desc: 'A local-first expense tracker for LLC owners and 1099 contractors. Bank statements are parsed in the browser and sorted into IRS Schedule C categories, and nothing counts toward a total until the owner confirms it. Also runs inside Claude and Cursor through its own MCP server.',
+      credits: [['For', 'Own product'], ['Stack', 'React, TypeScript, Vite, Recharts, PDF.js']] },
+    { slug: 'minimo-activities', title: 'MiniMo Activities', role: 'Designer & Developer', time: 'November 2026',
+      status: 'live', site: 'minimoactivities.com', img: 'images/work-minimo-activities.webp',
+      alt: 'MiniMo Activities home page: the headline Small moments. Real connection. beside the watercolor logo',
+      desc: 'The site for the MiniMo Kids and MiniMo Couples apps, moved from WordPress to a static Next.js build. A watercolor design system drawn from the logo, a Moment Picker that suggests one screen-free activity, and all 41 old URLs kept.',
+      credits: [['Client', 'MiniMo Activities'], ['Stack', 'Next.js 15, React 19, Tailwind v4, Cloudflare Pages']] },
+    { slug: 'holland-tunnel-gallery', title: 'Holland Tunnel Gallery', role: 'Designer & Engineer', time: '2026',
+      status: 'live', site: 'hollandtunnelgallery.com', img: 'images/work-holland-tunnel-gallery.webp',
+      alt: 'Holland Tunnel Gallery home page with the current show, 3 of a Kind, beside a landscape painting',
+      desc: 'A redesign for a Newburgh, NY gallery that began in a Williamsburg garden shed in 1997. One data file per artist drives the show pages, a connection wheel on every profile, and a network graph of 212 shared shows.',
+      credits: [['Client', 'Holland Tunnel Gallery'], ['Stack', 'Astro, TypeScript, Vercel, Resend']] },
+    { slug: 'jersey-club-radio', title: 'Jersey Club Radio', role: 'Sole Designer & Engineer', time: '3 months, ongoing',
+      status: 'beta', site: 'jerseyclubradio.com', img: 'images/work-jersey-club-radio.webp',
+      alt: 'Jersey Club Radio web player with the live stream, playlist and top-listener charts',
+      desc: 'A 24/7 live radio station for Jersey Club music, taken from problem validation to Figma to production. A usability test showed listeners could not tell playing from buffering, which led to the animated waveform and the persistent mini-player.',
+      credits: [['For', 'Own product'], ['Stack', 'React, Vite, Web Audio API, Supabase']] },
+    { slug: 'lilys-secret', title: "Lily’s Secret", role: 'Designer & Engineer', time: '',
+      status: 'live', site: 'lilysecretcandles.com', img: 'images/work-lilys-secret.webp',
+      alt: "Lily's Secret home page: Patience brings the light. The flame reveals the secret, beside a lit candle",
+      desc: 'A brand site for a UAE candle maker whose candles hide a personal message in the wax. Visitors light a candle on screen to reveal it, and the made-to-order builder works in six languages, including full Arabic right-to-left.',
+      credits: [['Client', "Lily’s Secret, United Arab Emirates"], ['Stack', 'HTML, CSS, JavaScript, Formspree, WhatsApp']] },
+    { slug: 'bangin-and-beats', title: "Bangin’ & Beats", role: 'Product Designer & Engineer', time: '',
+      status: 'live', site: 'banginandbeats.com', img: 'images/work-bangin-and-beats.webp',
+      alt: "Bangin' and Beats home page: the balloon-letter logo over a crowd at a live party night",
+      desc: 'A 90s and 2000s Hip-Hop and R&B party brand running live nights in New York and New Jersey, built twice. When the first name could not be trademarked, the site was rebuilt under the new one with every old URL redirected, so its search rankings carried over.',
+      credits: [['Client', 'High Class Experience LLC'], ['Stack', 'HTML, CSS, JavaScript, Vercel, Playwright']] },
+    { slug: 'soul-shades', title: 'Soul Shades', role: 'Designer, Developer & SEO', time: 'November 2026',
+      status: 'live', site: 'soulshadesmusic.com', img: 'images/work-soul-shades.webp',
+      alt: 'Soul Shades home page with the wordmark in large raised letters beside the duo',
+      desc: 'The booking and label site for the New York duo DJ DX and Julie Schatz. A filtered booking flow, a pay-what-you-want Stripe store, prerendered pages for search and AI crawlers, and an MCP server that lets AI assistants send booking inquiries.',
+      credits: [['Client', 'Soul Shades'], ['Stack', 'React 19, Vite, TypeScript, Stripe, Vercel']] },
+    { slug: 'deejay-tjr', title: 'DEEJAY T-JR.', role: 'Designer & Engineer', time: 'September to October 2026',
+      status: 'live', site: 'deejaytjr.com', img: 'images/work-deejay-tjr.webp',
+      alt: 'DEEJAY T-JR. home page: Three-time DMC champion turntablist. Available for your event.',
+      desc: 'The booking site for a three-time DMC Canadian Champion turntablist, written for the planners, promoters and brands who hire her. Zero layout shift, 7.6 KB of JavaScript, and pages in English, French and Brazilian Portuguese.',
+      credits: [['Client', 'DEEJAY T-JR.'], ['Stack', 'Astro, TypeScript, Vercel, GitHub API']] },
+    { slug: 'jersey-city-sound', title: 'The Jersey City Sound', role: 'Founder, Designer & Engineer', time: '',
+      status: 'live', site: 'jerseycitysound.com', img: 'images/work-jersey-city-sound.webp',
+      alt: 'The Jersey City Sound home page: The encyclopedia of Jersey City music, with the archive search',
+      desc: 'A permanent encyclopedia of Jersey City music culture. 247 of its 248 entries are generated by one Python script from a single data file, along with the A to Z index, the Legends wing, the sources and the search.',
+      credits: [['For', 'Own project'], ['Stack', 'HTML, CSS, Python, GitHub Actions, GitHub Pages']] },
+    { slug: 'julie-schatz', title: 'Julie Schatz Music', role: 'Product Designer & Engineer', time: '2 weeks, end to end',
+      status: 'live', site: 'julieschatzmusic.com', img: 'images/work-julie-schatz.webp',
+      alt: 'Julie Schatz Music home page with her name in large type beside photos of live performances',
+      desc: 'A two-week rebuild for a Brooklyn violinist, pianist and producer who plays weddings and events. An editorial visual system, a deep schema build, and a ceremony picker that carries a couple’s music choices into the booking form.',
+      credits: [['Client', 'Julie Schatz'], ['Stack', 'HTML, CSS, JavaScript, WebGL']] },
+    { slug: 'dmc-dj-canada', title: "DMC Canada ’26", role: 'Sole Designer & Engineer', time: 'One-week sprint',
+      status: 'offline', site: '', img: 'images/dmc_pro_mockup.webp', plain: true,
+      alt: 'DMC Canada site on a desktop and a phone',
+      desc: 'The Canadian division of the DMC World DJ Championships, rebranded and launched in a one-week sprint. Custom code inside Squarespace, with the shop and ticketing on Stripe, Apple Pay and Google Pay, signed off in a single review.',
+      credits: [['Client', 'DMC World DJ Championships, Canada'], ['Stack', 'Squarespace, custom CSS and JavaScript, Stripe']] }
+  ];
+
+  var dlg = document.getElementById('pv');
+  if (!dlg || typeof dlg.showModal !== 'function') return; // very old browsers keep the plain case-study links
+  var $ = function (id) { return document.getElementById(id); };
+  var img = $('pv-img'), thumbs = $('pv-thumbs');
+  var index = 0, opener = null;
+
+  PROJECTS.forEach(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'pv-thumb'; b.dataset.i = i;
+    b.setAttribute('aria-label', p.title.replace('’', "'"));
+    var t = document.createElement('img');
+    t.src = p.img; t.alt = ''; t.loading = 'lazy'; t.decoding = 'async';
+    b.appendChild(t); thumbs.appendChild(b);
+  });
+
+  function render(i) {
+    index = (i + PROJECTS.length) % PROJECTS.length;
+    var p = PROJECTS[index];
+    $('pv-title').textContent = p.title;
+    $('pv-role').textContent = p.role;
+    $('pv-time').textContent = p.time;
+    $('pv-time').hidden = !p.time;
+    var badge = $('pv-badge');
+    badge.classList.toggle('is-offline', p.status === 'offline');
+    $('pv-status').textContent = p.status === 'offline' ? 'Offline' : p.status === 'beta' ? 'Live in beta' : 'Live';
+    var note = $('pv-status-note'); note.textContent = '';
+    if (p.site) {
+      var a = document.createElement('a'); a.href = 'https://' + p.site; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p.site;
+      note.appendChild(a);
+    } else {
+      note.textContent = 'The event domain has lapsed; the case study keeps the record.';
+    }
+    $('pv-desc').textContent = p.desc;
+    var dl = $('pv-credits'); dl.textContent = '';
+    p.credits.forEach(function (c) {
+      var dt = document.createElement('dt'); dt.textContent = c[0];
+      var dd = document.createElement('dd'); dd.textContent = c[1];
+      dl.appendChild(dt); dl.appendChild(dd);
+    });
+    $('pv-case').href = '/' + p.slug + '-case-study';
+    var site = $('pv-site');
+    site.hidden = !p.site;
+    if (p.site) site.href = 'https://' + p.site;
+    img.classList.add('is-loading');
+    img.classList.toggle('is-plain', !!p.plain);
+    img.onload = function () { img.classList.remove('is-loading'); };
+    img.alt = p.alt;
+    img.src = p.img;
+    if (img.complete) img.classList.remove('is-loading');
+    $('pv-count').textContent = (index + 1) + ' / ' + PROJECTS.length;
+    Array.prototype.forEach.call(thumbs.children, function (b, j) {
+      b.setAttribute('aria-current', j === index ? 'true' : 'false');
+      if (j === index) b.scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+    // Warm the neighbours so arrows feel instant.
+    [index - 1, index + 1].forEach(function (j) { var n = PROJECTS[(j + PROJECTS.length) % PROJECTS.length]; (new Image()).src = n.img; });
+  }
+
+  function open(slug, trigger) {
+    var i = PROJECTS.findIndex(function (p) { return p.slug === slug; });
+    if (i < 0) return;
+    opener = trigger || null;
+    render(i);
+    document.documentElement.style.overflow = 'hidden';
+    dlg.showModal();
+    $('pv-title').focus();
+  }
+  function close() { if (dlg.open) dlg.close(); }
+
+  dlg.addEventListener('close', function () {
+    document.documentElement.style.overflow = '';
+    if (opener && document.contains(opener)) opener.focus();
+  });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) return close(); // click on the backdrop area
+    var c = e.target.closest('[data-pv]');
+    if (c) { var a = c.dataset.pv; if (a === 'close') close(); else render(index + (a === 'next' ? 1 : -1)); return; }
+    var t = e.target.closest('.pv-thumb');
+    if (t) render(+t.dataset.i);
+  });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); render(index + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); render(index - 1); }
+  });
+
+  // Cards: any element with data-viewer opens the viewer on that project.
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-viewer]');
+    if (!t || e.target.closest('a')) return;
+    e.preventDefault();
+    open(t.dataset.viewer, t);
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target.closest && e.target.closest('[data-viewer][role="button"]');
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(t.dataset.viewer, t); }
+  });
+})();
+</script>
+
 </body>
 
 </html>
