@@ -1,0 +1,28 @@
+# Files kept in the repo but not uploaded to Vercel. None of these are used by any page,
+# and they made each deployment about 316 MB (the free plan stores 10 GB of deployments).
+# Before using one of these on the site, remove its line here.
+
+# Raw mockup GIFs, videos and their source frames
+dmcdjcanada_mockup.gif
+dmcdjcanada_mockup_HD.gif
+dmcdjcanada_mockup_web.gif
+dmc_mockup.png
+images/dmc_mockup_animated.gif
+images/dmc_mockup.mp4
+images/GIF/
+gif_frames/
+mobile_frames/
+
+# Working screenshots and checks
+Uploads/
+mockup_final_check.png
+mockup_preview_final.png
+text_final_check.png
+
+# Local scripts and folders the site doesn't serve
+capture_case_studies.js
+verify_case_studies.js
+__pycache__/
+applications/
+.hallmark/
+.impeccable/

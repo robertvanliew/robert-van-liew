@@ -10,10 +10,9 @@
 const auditor = require('./_audit.js');
 const { enabled, stripe } = require('./_stripe.js');
 
+const emails = require('./_report-emails.js');
+
 const SITE = 'https://www.robertvanliew.com';
-const C = { paper: '#F3F5F2', card: '#FFFFFF', ink: '#1F2421', soft: '#4A5258', rule: '#DDE3E8', accent: '#0A5BD1' };
-const SANS = 'Helvetica,Arial,sans-serif';
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function resendSend(payload) {
   const r = await fetch('https://api.resend.com/emails', {
@@ -22,22 +21,6 @@ async function resendSend(payload) {
     body: JSON.stringify(payload),
   });
   if (!r.ok) throw new Error(`resend ${r.status}: ${(await r.text()).slice(0, 200)}`);
-}
-
-function buyerEmail(link, host, r) {
-  const line = r ? `Score: ${r.score}/100 for ${r.nicheLabel}. ${r.fixes.length} fix${r.fixes.length === 1 ? '' : 'es'} in the full report.` : '';
-  const html = `<div style="background:${C.paper};padding:32px 16px;font-family:${SANS};color:${C.ink}">
-<div style="max-width:520px;margin:0 auto;background:${C.card};border:1px solid ${C.rule};border-radius:12px;padding:28px">
-<p style="margin:0 0 16px;font-size:18px">Your full website audit for ${esc(host)}</p>
-<p style="margin:0 0 16px;font-size:15px;line-height:1.5;color:${C.soft}">Thanks for buying the report. Here is your link. It keeps working, so you can come back to it any time and save it as a PDF.</p>
-${line ? `<p style="margin:0 0 20px;font-size:15px;line-height:1.5;color:${C.soft}">${esc(line)}</p>` : ''}
-<p style="margin:0 0 24px"><a href="${esc(link)}" style="display:inline-block;background:${C.accent};color:#ffffff;text-decoration:none;padding:12px 20px;border-radius:8px;font-size:15px">Open your report</a></p>
-<p style="margin:0;font-size:14px;line-height:1.5;color:${C.soft}">The $29 is credited toward any of my services if you want me to make the fixes. Just reply to this email.</p>
-<p style="margin:16px 0 0;font-size:14px;color:${C.soft}">Robert Van Liew<br><a href="${SITE}" style="color:${C.accent}">robertvanliew.com</a></p>
-</div></div>`;
-  const text = [`Your full website audit for ${host}`, '', 'Thanks for buying the report. The link keeps working, so you can come back any time and save it as a PDF.', line, '', link, '',
-    'The $29 is credited toward any of my services if you want me to make the fixes. Just reply to this email.', '', 'Robert Van Liew', SITE].join('\n');
-  return { html, text };
 }
 
 // Best effort: a failed email never blocks the report. Returns what happened, shown only on sandbox (cs_test_) reports.
@@ -51,25 +34,23 @@ async function sendEmails(id, session, r) {
   const link = `${SITE}/website-audit?session_id=${id}`;
   const from = process.env.CONTACT_FROM || 'Robert Van Liew <design@robertvanliew.com>';
   const inbox = (process.env.CONTACT_TO || 'robvanliew@gmail.com').split(',').map((s) => s.trim()).filter(Boolean);
-  const test = id.startsWith('cs_test_') ? '[test] ' : '';
+  const test = id.startsWith('cs_test_');
+  const tag = test ? '[test] ' : '';
+  const amount = typeof session.amount_total === 'number' ? `$${(session.amount_total / 100).toFixed(2)}` : '$29.00';
+  const niche = session.metadata.niche || 'other';
+  const nicheLabel = r ? r.nicheLabel : niche;
   let sent = false;
   if (!buyer) st.buyer = 'skipped: no buyer email on the session';
   if (buyer) {
     try {
-      const m = buyerEmail(link, host, r);
-      await resendSend({ from, to: [buyer], reply_to: 'design@robertvanliew.com', subject: `${test}Your website audit report for ${host}`, html: m.html, text: m.text });
+      const m = emails.buyerEmail({ link, host, r });
+      await resendSend({ from, to: [buyer], reply_to: 'design@robertvanliew.com', subject: tag + m.subject, html: m.html, text: m.text });
       sent = true; st.buyer = 'sent';
     } catch (e) { st.buyer = 'failed: ' + e.message; console.error('report: buyer email failed', e.message); }
   }
   try {
-    const amount = typeof session.amount_total === 'number' ? `$${(session.amount_total / 100).toFixed(2)}` : '$29';
-    await resendSend({
-      from, to: inbox, ...(buyer ? { reply_to: buyer } : {}),
-      subject: `${test}Audit report sold: ${host} (${amount})`,
-      text: [`Website: ${url}`, `Industry: ${session.metadata.niche || 'other'}`, `Buyer: ${buyer || 'unknown'}`, `Paid: ${amount}`,
-        r ? `Score: ${r.score}/100, ${r.fixes.length} fixes` : 'The audit could not load the site when the report opened.', `Report: ${link}`, '',
-        buyer ? 'Reply to this email to reach the buyer.' : ''].join('\n'),
-    });
+    const m = emails.saleEmail({ link, host, url, niche, nicheLabel, buyer, amount, r, test });
+    await resendSend({ from, to: inbox, ...(buyer ? { reply_to: buyer } : {}), subject: tag + m.subject, html: m.html, text: m.text });
     sent = true; st.notice = 'sent';
   } catch (e) { st.notice = 'failed: ' + e.message; console.error('report: sale notice failed', e.message); }
   if (sent) {
