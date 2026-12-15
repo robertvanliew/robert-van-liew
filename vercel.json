@@ -27,6 +27,8 @@
     { "source": "/what-to-put-on-a-dj-website", "destination": "/what-to-put-on-a-dj-website.html" },
     { "source": "/music-website-audit", "destination": "/music-website-audit.html" },
     { "source": "/website-audit", "destination": "/website-audit.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" },
     { "source": "/dj-website-audit", "destination": "/dj-website-audit.html" },
     { "source": "/wedding-entertainer-website-audit", "destination": "/wedding-entertainer-website-audit.html" },
     { "source": "/photographer-website-audit", "destination": "/photographer-website-audit.html" },
